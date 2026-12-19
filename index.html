@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>태백산 한의원 | 오래된 증상을 천천히 풀어갑니다</title>
+<meta name="description" content="여러 치료를 거쳐도 반복되는 증상을 지금까지의 경과부터 함께 살피는 한의원입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* 먹의 농담 — 농묵에서 연묵까지 */
+  --ink-900: #24303a;   /* 농묵: 제목·본문 */
+  --ink-700: #46535e;   /* 중묵: 설명문 */
+  --ink-500: #5f6b75;   /* 담묵: 보조 텍스트 (대비 4.6:1 이상) */
+  --ink-300: #aeb8c0;   /* 연묵: 선·장식 */
+  --ink-100: #d9dfe4;   /* 옅은 번짐 */
+  --mist:    #edf0f2;   /* 안개 낀 화선지: 페이지 바탕 */
+  --paper:   #f7f8f9;   /* 밝은 종이: 패널 */
+  --seal:    #a8382a;   /* 인주(낙관): 아주 작게만 */
+  --pine:    #3e5f63;   /* 소나무 먹색: 진료 중 표시 */
+
+  --f-display: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif;
+  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  --step-hero: clamp(2.6rem, 6.2vw, 5.4rem);
+  --step-1: clamp(1.9rem, 3.4vw, 2.75rem);
+  --step-2: clamp(1.3rem, 2vw, 1.6rem);
+  --step-3: 1.125rem;
+  --step-body: 1.0625rem;
+  --step-small: 0.875rem;
+
+  --wrap: 1120px;
+  --read: 38rem;
+  --sec: clamp(4rem, 9vw, 7.5rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  font-family: var(--f-body);
+  font-size: var(--step-body);
+  line-height: 1.75;
+  color: var(--ink-900);
+  background: var(--mist);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+/* 화선지 결: 아주 옅은 섬유 질감 */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .19 0 0 0 0 .23 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 500; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--ink-900); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { width: min(var(--wrap), 100% - var(--gutter) * 2); margin-inline: auto; }
+.sec { padding-block: var(--sec); }
+.sec-head { max-width: var(--read); margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+.sec-head h2 { font-size: var(--step-1); line-height: 1.3; }
+.sec-head p { margin-top: 1rem; color: var(--ink-700); }
+
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--ink-900); color: var(--paper);
+  padding: .75rem 1.25rem; text-decoration: none; }
+.skip:focus { top: 1rem; }
+
+/* ---------- 버튼 ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px;
+  padding: .6rem 1.5rem; font: 600 1rem/1.3 var(--f-body); text-align: center; text-wrap: balance; text-decoration: none; border-radius: 4px;
+  border: 1px solid var(--ink-900); cursor: pointer; transition: background-color .2s, color .2s; }
+.btn-ink { background: var(--ink-900); color: var(--paper); }
+.btn-ink:hover { background: #34414c; }
+.btn-line { background: transparent; color: var(--ink-900); }
+.btn-line:hover { background: rgba(36,48,58,.06); }
+
+/* ---------- 헤더 ---------- */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(237,240,242,.9);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.site-header.scrolled { border-bottom-color: var(--ink-100); }
+.header-in { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; min-height: 72px; }
+.brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+.brand-name { white-space: nowrap; font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; letter-spacing: .02em; }
+.seal { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; background: var(--seal); color: #f7ece8;
+  font-family: var(--f-display); font-weight: 700; font-size: .72rem; line-height: 1.05; text-align: center;
+  border-radius: 3px; transform: rotate(-3deg); writing-mode: vertical-rl; letter-spacing: -.05em; }
+.status { display: flex; min-width: 0; align-items: center; gap: .5rem; font-size: var(--step-small); color: var(--ink-700);
+  text-decoration: none; padding: .5rem .25rem; min-height: 44px; }
+.status-dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--ink-300); flex: none; }
+.status.open .status-dot { background: var(--pine); box-shadow: 0 0 0 3px rgba(62,95,99,.18); }
+.status strong { font-weight: 600; color: var(--ink-900); }
+.nav { margin-left: auto; display: flex; align-items: center; gap: .25rem; }
+.nav > a, .nav-drop > button { white-space: nowrap; font: 500 1rem var(--f-body); color: var(--ink-900); background: none; border: 0;
+  padding: .6rem .9rem; min-height: 44px; text-decoration: none; cursor: pointer; border-radius: 4px; }
+.nav > a:hover, .nav-drop > button:hover { background: rgba(36,48,58,.06); }
+.nav-drop { position: relative; }
+.nav-drop > button::after { content: ""; display: inline-block; width: .4rem; height: .4rem; margin-left: .45rem;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
+.nav-drop > button[aria-expanded="true"]::after { transform: translateY(0) rotate(-135deg); }
+.drop-panel { position: absolute; top: calc(100% + .5rem); left: 0; min-width: 15rem; background: var(--paper);
+  border: 1px solid var(--ink-100); border-radius: 6px; padding: .5rem; box-shadow: 0 18px 40px -18px rgba(36,48,58,.35); }
+.drop-panel[hidden] { display: none; }
+.drop-panel a { display: flex; gap: .75rem; align-items: baseline; padding: .65rem .8rem; text-decoration: none; border-radius: 4px; font-size: .95rem; }
+.drop-panel a:hover { background: var(--mist); }
+.drop-panel a span { font-family: var(--f-display); color: var(--ink-500); width: 1.2rem; }
+.header-cta { white-space: nowrap; margin-left: .75rem; min-height: 44px; padding: 0 1.25rem; font-size: .95rem; }
+.menu-btn { display: none; flex: none; margin-left: auto; width: 44px; height: 44px; background: none; border: 1px solid var(--ink-100); border-radius: 4px; cursor: pointer; }
+.menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 18px; height: 1.5px; background: var(--ink-900); margin: auto; position: relative; content: ""; }
+.menu-btn span::before { position: absolute; top: -6px; } .menu-btn span::after { position: absolute; top: 6px; }
+
+/* ---------- 히어로: 족자 ---------- */
+.hero { position: relative; min-height: min(92vh, 860px); display: grid; grid-template-columns: 1fr auto; align-items: stretch;
+  overflow: hidden; }
+.hero-art { position: absolute; inset: 0; z-index: 0; }
+.hero-art svg { width: 100%; height: 100%; }
+.hero-text { position: relative; z-index: 1; grid-column: 2; display: flex; gap: clamp(1.5rem, 3vw, 2.75rem);
+  padding: clamp(3rem, 8vh, 6rem) var(--gutter) clamp(3rem, 8vh, 5rem) 0; align-items: flex-start; }
+.hero h1 { writing-mode: vertical-rl; font-size: min(var(--step-hero), 8.4vh); font-weight: 300; line-height: 1.32; letter-spacing: .08em;
+  height: fit-content; }
+.hero h1 b { font-weight: 700; }
+.hero-side { writing-mode: horizontal-tb; width: min(19rem, 60vw); align-self: flex-end; }
+.hero-side p { color: var(--ink-900); font-size: 1.05rem; }
+.hero-actions { display: grid; gap: .65rem; margin-top: 1.75rem; }
+.hero-seal { position: absolute; z-index: 1; right: calc(var(--gutter) - .2rem); bottom: clamp(2rem, 6vh, 4rem); }
+
+/* 첫 화면 정보 띠 */
+.facts { position: relative; z-index: 2; background: var(--paper); border-top: 1px solid var(--ink-100); border-bottom: 1px solid var(--ink-100); }
+.facts-in { display: grid; grid-template-columns: repeat(3, 1fr); }
+.fact { padding: 1.4rem 1.5rem 1.4rem 0; display: grid; gap: .2rem; text-decoration: none; }
+.fact + .fact { padding-left: 1.5rem; border-left: 1px solid var(--ink-100); }
+.fact dt { font-size: var(--step-small); color: var(--ink-500); }
+.fact dd { margin: 0; font-weight: 500; }
+a.fact:hover dd { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- 진료 분야 + 증상 찾기 ---------- */
+.finder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.finder .sec-head { margin-bottom: 1.75rem; }
+.search label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .5rem; }
+.search-row { display: flex; gap: .5rem; }
+.search input { flex: 1; min-width: 0; height: 52px; padding: 0 1rem; font: inherit; color: var(--ink-900);
+  background: var(--paper); border: 1px solid var(--ink-300); border-radius: 4px; }
+.search input::placeholder { color: var(--ink-500); }
+.search-note { margin-top: .6rem; font-size: var(--step-small); color: var(--ink-500); }
+.search-result { margin-top: 1rem; font-size: .95rem; color: var(--ink-700); min-height: 1.6em; }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.tags button { font: 500 .9rem var(--f-body); min-height: 44px; padding: 0 1rem; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--ink-700); border: 1px solid var(--ink-300); }
+.tags button:hover { border-color: var(--ink-900); color: var(--ink-900); }
+
+.dept[open] summary h3, .dept summary:focus-visible h3 { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.depts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink-300); }
+.dept summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 4.25rem 1fr; gap: 1.25rem; align-items: center; padding: 1.35rem .5rem 1.35rem 0;
+  border-bottom: 1px solid var(--ink-100); text-decoration: none; transition: background-color .25s, opacity .25s; }
+.dept summary::-webkit-details-marker { display: none; }
+.dept summary:hover { background: rgba(247,248,249,.7); }
+.dept .hanja { font-family: var(--f-display); font-weight: 300; font-size: 2.9rem; line-height: 1; color: var(--ink-900); text-align: center; }
+.dept h3 { font-size: var(--step-2); font-weight: 500; }
+.dept p { color: var(--ink-700); font-size: .95rem; margin-top: .15rem; }
+.dept-more { padding: 0 .5rem 1.5rem 5.5rem; display: grid; gap: .75rem; justify-items: start; }
+.dept-more p { margin: 0; }
+.dept-more a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink-900); text-underline-offset: .25em; }
+@media (max-width: 640px) { .dept-more { padding-left: 4.25rem; } }
+.depts.filtering .dept:not(.match) summary { opacity: .32; }
+.dept.match summary { background: var(--paper); }
+
+/* ---------- 첫 방문 과정 (실제 순서) ---------- */
+.steps-sec { background: var(--paper); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: s; }
+.steps li { counter-increment: s; padding: 0 1.5rem 0 0; position: relative; }
+.steps li::before { content: counter(s); display: block; font-family: var(--f-display); font-weight: 300; font-size: 2.4rem; color: var(--ink-300); line-height: 1; margin-bottom: 1rem; }
+.steps li + li { padding-left: 1.5rem; border-left: 1px solid var(--ink-100); }
+.steps h3 { font-size: var(--step-3); font-weight: 700; margin-bottom: .5rem; }
+.steps p { color: var(--ink-700); font-size: .95rem; }
+.inquiry { margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--ink-300);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; scroll-margin-top: 88px; }
+.inquiry-intro h3 { font-size: var(--step-1); font-weight: 500; line-height: 1.3; }
+.inquiry-intro p { margin-top: 1rem; color: var(--ink-700); }
+.inquiry-alt a { color: var(--ink-900); font-weight: 600; text-underline-offset: .25em; font-variant-numeric: tabular-nums; }
+.inquiry-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.25rem; }
+.field { min-width: 0; margin: 0; padding: 0; border: 0; }
+.field-wide { grid-column: 1 / -1; }
+.field-dept select { max-width: 24rem; }
+.field > label, .field legend { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .5rem; padding: 0; }
+.req, .opt { font-weight: 500; font-size: .8rem; margin-left: .35rem; }
+.req { color: var(--seal); } .opt { color: var(--ink-500); }
+.field input:not([type=radio]), .field select, .field textarea { width: 100%; min-height: 52px; padding: .75rem 1rem; font: inherit;
+  color: var(--ink-900); background: var(--paper); border: 1px solid var(--ink-300); border-radius: 4px; }
+.field textarea { resize: vertical; line-height: 1.6; }
+.field select { appearance: none; padding-right: 2.5rem; cursor: pointer;
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2324303a' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 1rem center; }
+.field input::placeholder { color: var(--ink-500); }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--ink-500); }
+.field [aria-invalid="true"] { border-color: var(--seal); box-shadow: inset 0 0 0 1px var(--seal); }
+.field-err { color: var(--seal); font-size: var(--step-small); margin-top: .4rem; }
+.field-err:empty { display: none; }
+.field-help { color: var(--ink-500); font-size: var(--step-small); margin-top: .4rem; }
+#f-memo-count { font-variant-numeric: tabular-nums; }
+.choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.choices label { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 1rem; cursor: pointer;
+  border: 1px solid var(--ink-300); border-radius: 999px; background: var(--paper); font-size: .95rem; }
+.choices label:has(:checked) { border-color: var(--ink-900); box-shadow: inset 0 0 0 1px var(--ink-900); }
+.choices label:has(:focus-visible) { outline: 2px solid var(--ink-900); outline-offset: 3px; }
+.choices input { accent-color: var(--ink-900); margin: 0; }
+.consents { display: grid; gap: .75rem; padding-top: 1.25rem; border-top: 1px solid var(--ink-100); }
+.consent > label { display: flex; align-items: flex-start; gap: .6rem; cursor: pointer; font-size: .95rem; padding-block: .6rem; }
+.consent > label input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .2rem; accent-color: var(--ink-900); }
+.consent details { margin-left: 1.75rem; }
+.consent summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--ink-700); font-size: var(--step-small);
+  text-decoration: underline; text-underline-offset: .25em; }
+.consent details p { font-size: var(--step-small); color: var(--ink-700); padding: .25rem 0 .75rem; line-height: 1.7; }
+.consent .field-err { margin: -.2rem 0 0 1.75rem; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.form-foot .btn { min-width: min(12rem, 100%); }
+.form-foot .btn[aria-disabled="true"] { opacity: .6; cursor: progress; }
+.form-status { font-size: .95rem; color: var(--ink-700); }
+.form-status.is-error { color: var(--seal); }
+.inquiry-done { padding: 2rem; background: var(--mist); border: 1px solid var(--ink-100); border-radius: 6px; }
+.inquiry-done h3 { font-size: var(--step-2); font-weight: 500; }
+.inquiry-done p { margin-top: .75rem; color: var(--ink-700); }
+.inquiry-done .btn { margin-top: 1.5rem; }
+.inquiry-done:focus { outline: none; }
+
+/* ---------- 원장 ---------- */
+.doctor { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.portrait { aspect-ratio: 3 / 4; background: var(--paper); position: relative; overflow: hidden; border-radius: 4px; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.portrait figcaption { position: absolute; left: 1rem; bottom: 1rem; font-size: .8rem; color: var(--ink-500); background: rgba(247,248,249,.85); padding: .25rem .6rem; }
+.doctor h2 { font-size: var(--step-1); }
+.doctor .role { color: var(--ink-500); font-size: .95rem; margin-bottom: .5rem; }
+.doctor .lead { margin-top: 1.25rem; color: var(--ink-700); max-width: var(--read); }
+.career { margin: 1.75rem 0 0; padding: 0; list-style: none; display: grid; gap: .4rem; font-size: .95rem; }
+.career li { padding-left: 1rem; position: relative; }
+.career li::before { content: ""; position: absolute; left: 0; top: .8em; width: .4rem; height: 1px; background: var(--ink-500); }
+
+/* ---------- 질문 ---------- */
+.faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(2rem, 6vw, 5rem); }
+.faq details { border-bottom: 1px solid var(--ink-100); }
+.faq details:first-child { border-top: 1px solid var(--ink-300); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; align-items: center;
+  padding: 1.25rem 0; min-height: 44px; font-family: var(--f-display); font-size: var(--step-3); font-weight: 500; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: .9rem; height: .9rem;
+  background: linear-gradient(var(--ink-900), var(--ink-900)) center/100% 1.5px no-repeat, linear-gradient(var(--ink-900), var(--ink-900)) center/1.5px 100% no-repeat; transition: transform .25s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 2rem 1.4rem 0; color: var(--ink-700); }
+
+/* ---------- 비대면 ---------- */
+.remote { background: var(--ink-900); color: var(--paper); position: relative; overflow: hidden; }
+.remote .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); }
+.remote h2 { font-size: var(--step-1); line-height: 1.3; }
+.remote p { color: #c3ccd3; margin-top: 1rem; }
+.remote ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .9rem; }
+.remote li { padding-bottom: .9rem; border-bottom: 1px solid rgba(247,248,249,.16); }
+.remote .btn-line { color: var(--paper); border-color: var(--paper); margin-top: 2rem; }
+.remote .btn-line:hover { background: rgba(247,248,249,.1); }
+.remote-art { position: absolute; right: -4%; bottom: -18%; width: 42%; opacity: .07; z-index: 0; }
+
+/* ---------- 칼럼 ---------- */
+.notes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink-300); }
+.notes a { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; padding: 1.6rem 0; border-bottom: 1px solid var(--ink-100); text-decoration: none; }
+.notes time { color: var(--ink-500); font-size: var(--step-small); padding-top: .3rem; }
+.notes h3 { font-size: var(--step-2); }
+.notes a:hover h3 { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.notes p { color: var(--ink-700); margin-top: .35rem; max-width: 44rem; }
+.more { display: inline-block; margin-top: 1.5rem; padding: .6rem 0; font-weight: 600; text-underline-offset: 5px; }
+
+/* ---------- 오시는 길 ---------- */
+.visit { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
+.map { aspect-ratio: 4 / 3; background: var(--paper); border: 1px solid var(--ink-100); position: relative; }
+.map { overflow: hidden; border-radius: 6px; }
+.map figcaption { position: absolute; left: .75rem; bottom: .75rem; font-size: .78rem; color: var(--ink-700); background: rgba(247,248,249,.9); padding: .2rem .55rem; border-radius: 3px; }
+.hours { width: 100%; border-collapse: collapse; margin-top: 1.25rem; }
+.hours th, .hours td { text-align: left; padding: .7rem 0; border-bottom: 1px solid var(--ink-100); font-weight: 400; }
+.hours th { color: var(--ink-700); width: 40%; }
+.hours tr.today th, .hours tr.today td { font-weight: 600; color: var(--ink-900); }
+.visit h3 { font-size: var(--step-2); margin-top: 2rem; }
+.visit h3:first-child { margin-top: 0; }
+.visit address { font-style: normal; margin-top: .75rem; color: var(--ink-700); }
+.visit-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.visit-links a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem; border: 1px solid var(--ink-300); border-radius: 4px; text-decoration: none; font-size: .95rem; }
+.visit-links a:hover { border-color: var(--ink-900); }
+
+/* ---------- 푸터 ---------- */
+.site-footer { border-top: 1px solid var(--ink-300); padding: 3rem 0 4rem; font-size: var(--step-small); color: var(--ink-700); }
+.foot-top { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.foot-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; margin: 0; padding: 0; }
+.foot-links a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
+.foot-links a:hover { text-decoration: underline; }
+.foot-info { margin-top: 1.5rem; display: grid; gap: .2rem; }
+.legal { margin-top: 1.25rem; border-top: 1px solid var(--ink-100); }
+.legal summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.legal p { padding-bottom: 1rem; }
+
+/* 모바일 하단 바 */
+.mbar { display: none; }
+
+/* 교체 필요 자리 표시 */
+.ph { background: rgba(168,56,42,.08); border-bottom: 1px dashed var(--seal); padding: 0 .15em; }
+
+/* ---------- 히어로 먹 번짐 (한 번만) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .wash { animation: wash 2.4s cubic-bezier(.2,.6,.2,1) both; }
+  .wash-2 { animation-delay: .35s; } .wash-3 { animation-delay: .7s; } .wash-4 { animation-delay: 1.05s; }
+  @keyframes wash { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .hero h1, .hero-side { animation: rise 1.4s 1.2s ease-out both; }
+  @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1180px) {
+  .nav, .header-cta { display: none; }
+  .menu-btn { display: block; }
+  .nav.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch;
+    background: var(--paper); border-bottom: 1px solid var(--ink-100); padding: .75rem var(--gutter) 1.25rem; gap: 0; }
+  .nav.open .drop-panel { position: static; box-shadow: none; border: 0; padding: 0 0 .5rem 1rem; background: transparent; }
+}
+@media (max-width: 960px) {
+  .finder, .doctor, .faq-grid, .remote .wrap, .visit { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: 1fr 1fr; gap: 2.5rem 0; }
+  .steps li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .inquiry { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+  .status-more { display: none; }
+}
+@media (max-width: 640px) {
+  :root { --sec: 3.75rem; }
+  body { font-size: 1rem; padding-bottom: 64px; }
+  .status { margin-left: auto; font-size: .8rem; }
+  .header-in { column-gap: .75rem; }
+  .menu-btn { margin-left: .25rem; }
+  .brand-name { font-size: 1.1rem; }
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-art { position: relative; height: 42vh; min-height: 280px; }
+  .hero-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(rgba(237,240,242,0), var(--mist) 85%); }
+  .hero-text { grid-column: 1; flex-wrap: wrap; padding: 0 var(--gutter) 2.5rem; margin-top: -6rem; }
+  .hero h1 { font-size: 2.35rem; }
+  .hero-side { width: auto; flex: 1 1 11rem; }
+  .hero-seal { display: none; }
+  .facts-in { grid-template-columns: 1fr; }
+  .fact, .fact + .fact { padding: 1rem 0; border-left: 0; }
+  .fact + .fact { border-top: 1px solid var(--ink-100); }
+  .steps { grid-template-columns: 1fr; gap: 1.75rem; }
+  .inquiry-form { grid-template-columns: minmax(0, 1fr); }
+  .form-foot .btn { width: 100%; }
+  .inquiry { scroll-margin-top: 80px; }
+  .steps li, .steps li + li { padding: 0 0 0 3.25rem; border: 0; }
+  .steps li::before { position: absolute; left: 0; top: 0; font-size: 2rem; }
+  .notes a { grid-template-columns: 1fr; gap: .25rem; }
+  .notes li:nth-child(n+3) { display: none; }
+  .dept summary { grid-template-columns: 3.25rem 1fr; gap: 1rem; padding-block: 1.1rem; }
+  .dept .hanja { font-size: 2.2rem; }
+  .mbar { display: grid; grid-template-columns: 1.6fr 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: var(--paper); border-top: 1px solid var(--ink-100); height: 64px; }
+  .mbar a { display: flex; align-items: center; justify-content: center; gap: .4rem; text-decoration: none; font-weight: 600; font-size: .95rem; }
+  .mbar a:first-child { background: var(--ink-900); color: var(--paper); }
+  .mbar a + a { border-left: 1px solid var(--ink-100); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<!-- 재사용 SVG 필터: 먹 번짐 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="bleed" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="3" seed="7" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="22"/>
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="30"/>
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="dry" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in" result="c"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="9" result="t"/>
+      <feDisplacementMap in="c" in2="t" scale="8"/>
+    </filter>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24303a" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#24303a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#24303a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#46535e" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#46535e" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="태백산 한의원 처음으로">
+      <span class="seal" aria-hidden="true">太白</span>
+      <span class="brand-name">태백산 한의원</span>
+    </a>
+    <a class="status" id="status" href="#visit" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="status-text">진료시간 확인</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주 메뉴">
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-dept">진료 분야</button>
+        <div class="drop-panel" id="drop-dept" hidden>
+          <a href="#dept-digest"><span aria-hidden="true">脾</span>소화기 질환</a>
+          <a href="#dept-sleep"><span aria-hidden="true">神</span>수면·신경</a>
+          <a href="#dept-skin"><span aria-hidden="true">膚</span>피부 질환</a>
+          <a href="#dept-women"><span aria-hidden="true">女</span>여성 건강</a>
+          <a href="#dept-child"><span aria-hidden="true">兒</span>소아 성장·면역</a>
+          <a href="#dept-pain"><span aria-hidden="true">筋</span>통증·근골격</a>
+        </div>
+      </div>
+      <a href="#first-visit">첫 방문 안내</a>
+      <a href="#doctor">의료진</a>
+      <a href="#remote">비대면 진료</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+    <a class="btn btn-ink header-cta" href="#inquiry">진료 문의·예약</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 히어로: 세로 족자 + 수묵 산수 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+<defs>
+<filter id="foliage" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1800" height="1100">
+  <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4" result="t"/>
+  <feDisplacementMap in="SourceGraphic" in2="t" scale="13" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="21" result="m"/>
+  <feColorMatrix in="m" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 .32" result="mm"/>
+  <feComposite in="d" in2="mm" operator="arithmetic" k1="1" k2="0" k3="0" k4="0"/>
+</filter>
+<filter id="cloud" filterUnits="userSpaceOnUse" x="-200" y="-200" width="2000" height="1300">
+  <feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="4" seed="9" result="t"/>
+  <feDisplacementMap in="SourceGraphic" in2="t" scale="70"/>
+  <feGaussianBlur stdDeviation="16"/>
+</filter>
+<linearGradient id="mg0" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="450"><stop offset="0" stop-color="#8d9aa4" stop-opacity="0.45"/><stop offset=".55" stop-color="#8d9aa4" stop-opacity="0.32"/><stop offset="1" stop-color="#8d9aa4" stop-opacity="0"/></linearGradient>
+<linearGradient id="mg1" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="540"><stop offset="0" stop-color="#6f7d88" stop-opacity="0.55"/><stop offset=".55" stop-color="#6f7d88" stop-opacity="0.39"/><stop offset="1" stop-color="#6f7d88" stop-opacity="0"/></linearGradient>
+<linearGradient id="mg2" gradientUnits="userSpaceOnUse" x1="0" y1="320" x2="0" y2="630"><stop offset="0" stop-color="#566470" stop-opacity="0.68"/><stop offset=".55" stop-color="#566470" stop-opacity="0.48"/><stop offset="1" stop-color="#566470" stop-opacity="0"/></linearGradient>
+<linearGradient id="mg3" gradientUnits="userSpaceOnUse" x1="0" y1="390" x2="0" y2="730"><stop offset="0" stop-color="#3f4c57" stop-opacity="0.8"/><stop offset=".55" stop-color="#3f4c57" stop-opacity="0.56"/><stop offset="1" stop-color="#3f4c57" stop-opacity="0"/></linearGradient>
+<linearGradient id="mg4" gradientUnits="userSpaceOnUse" x1="0" y1="480" x2="0" y2="850"><stop offset="0" stop-color="#283642" stop-opacity="0.94"/><stop offset=".55" stop-color="#283642" stop-opacity="0.66"/><stop offset="1" stop-color="#283642" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="#edf0f2"/>
+<g filter="url(#cloud)" fill="#ffffff" opacity="0.9"><ellipse cx="328" cy="124" rx="189" ry="48"/><ellipse cx="1026" cy="77" rx="134" ry="55"/><ellipse cx="367" cy="93" rx="285" ry="44"/><ellipse cx="1406" cy="118" rx="230" ry="35"/><ellipse cx="1043" cy="157" rx="213" ry="52"/><ellipse cx="1109" cy="76" rx="249" ry="48"/><ellipse cx="442" cy="73" rx="265" ry="44"/><ellipse cx="1194" cy="158" rx="242" ry="58"/><ellipse cx="611" cy="150" rx="200" ry="58"/><ellipse cx="1482" cy="80" rx="153" ry="37"/></g>
+<g class="wash wash-1"><path filter="url(#foliage)" d="M-40 530 L-40 296.0 L-36 291.7 L-32 292.2 L-28 289.9 L-24 291.8 L-20 288.1 L-16 288.4 L-12 284.7 L-8 285.2 L-4 284.8 L0 281.8 L4 281.0 L8 279.6 L12 276.5 L16 276.7 L20 276.0 L24 273.7 L28 273.1 L32 271.6 L36 269.7 L40 266.7 L44 265.0 L48 265.5 L52 260.4 L56 259.6 L60 258.3 L64 257.6 L68 255.2 L72 251.2 L76 249.9 L80 248.8 L84 249.0 L88 246.9 L92 246.0 L96 244.3 L100 242.7 L104 244.3 L108 239.3 L112 236.9 L116 236.0 L120 232.3 L124 234.1 L128 233.4 L132 231.8 L136 230.0 L140 227.2 L144 226.2 L148 227.8 L152 228.1 L156 226.9 L160 225.6 L164 223.4 L168 223.9 L172 228.7 L176 227.9 L180 226.8 L184 229.0 L188 231.5 L192 232.7 L196 234.8 L200 236.0 L204 238.3 L208 240.3 L212 241.7 L216 243.0 L220 243.8 L224 240.6 L228 239.1 L232 235.8 L236 236.9 L240 235.2 L244 235.2 L248 237.5 L252 236.2 L256 239.4 L260 238.9 L264 240.8 L268 241.7 L272 242.0 L276 240.9 L280 241.0 L284 243.4 L288 247.7 L292 247.5 L296 248.1 L300 253.0 L304 254.3 L308 254.3 L312 255.4 L316 260.2 L320 261.6 L324 264.8 L328 263.3 L332 264.0 L336 264.7 L340 266.6 L344 269.2 L348 268.4 L352 273.7 L356 273.3 L360 277.3 L364 279.0 L368 278.3 L372 280.1 L376 278.1 L380 281.3 L384 282.8 L388 287.1 L392 288.9 L396 289.1 L400 292.3 L404 295.6 L408 294.1 L412 294.4 L416 297.1 L420 298.5 L424 301.6 L428 305.4 L432 303.9 L436 305.6 L440 307.7 L444 307.8 L448 308.0 L452 308.5 L456 313.2 L460 311.1 L464 313.8 L468 311.9 L472 309.2 L476 308.4 L480 308.2 L484 307.1 L488 306.1 L492 303.4 L496 306.0 L500 305.3 L504 303.1 L508 303.3 L512 301.1 L516 301.4 L520 300.2 L524 301.3 L528 299.1 L532 296.1 L536 293.7 L540 295.7 L544 294.8 L548 295.9 L552 296.1 L556 295.0 L560 295.3 L564 294.3 L568 292.6 L572 293.0 L576 291.2 L580 290.4 L584 290.3 L588 287.6 L592 287.3 L596 284.2 L600 284.8 L604 283.5 L608 285.0 L612 280.2 L616 280.5 L620 279.5 L624 278.3 L628 278.5 L632 278.0 L636 274.7 L640 275.6 L644 275.1 L648 274.5 L652 270.2 L656 270.0 L660 267.2 L664 267.6 L668 267.8 L672 265.3 L676 265.7 L680 263.3 L684 262.1 L688 263.6 L692 263.1 L696 265.1 L700 262.4 L704 260.0 L708 259.8 L712 259.7 L716 258.2 L720 259.6 L724 258.2 L728 256.5 L732 256.2 L736 257.5 L740 256.6 L744 254.3 L748 255.0 L752 253.3 L756 249.3 L760 249.3 L764 245.4 L768 244.8 L772 244.2 L776 242.0 L780 241.2 L784 238.6 L788 234.1 L792 233.1 L796 230.1 L800 226.6 L804 227.0 L808 227.3 L812 226.0 L816 225.7 L820 224.4 L824 221.7 L828 220.4 L832 219.1 L836 216.3 L840 214.8 L844 214.5 L848 209.1 L852 207.1 L856 204.6 L860 201.6 L864 199.9 L868 197.9 L872 198.1 L876 196.6 L880 194.3 L884 191.5 L888 190.9 L892 189.7 L896 188.6 L900 186.8 L904 189.1 L908 192.1 L912 194.3 L916 193.0 L920 196.6 L924 199.2 L928 197.1 L932 198.7 L936 200.1 L940 201.5 L944 203.5 L948 204.9 L952 207.6 L956 209.9 L960 210.5 L964 215.5 L968 215.1 L972 217.3 L976 215.5 L980 219.3 L984 220.6 L988 221.8 L992 225.0 L996 227.5 L1000 229.2 L1004 232.4 L1008 234.1 L1012 234.4 L1016 238.2 L1020 241.0 L1024 243.2 L1028 244.8 L1032 246.5 L1036 248.5 L1040 248.9 L1044 252.1 L1048 251.8 L1052 253.4 L1056 257.3 L1060 262.0 L1064 257.7 L1068 255.6 L1072 254.9 L1076 252.9 L1080 250.3 L1084 249.2 L1088 245.1 L1092 243.5 L1096 238.8 L1100 235.7 L1104 235.5 L1108 234.6 L1112 231.1 L1116 229.1 L1120 225.9 L1124 223.0 L1128 221.3 L1132 218.8 L1136 217.3 L1140 216.2 L1144 215.0 L1148 213.4 L1152 210.7 L1156 205.6 L1160 204.9 L1164 204.6 L1168 202.6 L1172 204.3 L1176 207.3 L1180 206.7 L1184 209.6 L1188 212.3 L1192 214.0 L1196 215.5 L1200 217.9 L1204 217.1 L1208 219.6 L1212 222.0 L1216 222.4 L1220 223.9 L1224 226.0 L1228 229.7 L1232 233.3 L1236 233.2 L1240 236.3 L1244 238.5 L1248 241.6 L1252 242.8 L1256 246.4 L1260 248.6 L1264 251.3 L1268 250.1 L1272 248.9 L1276 247.5 L1280 248.4 L1284 249.3 L1288 249.0 L1292 250.1 L1296 250.0 L1300 245.9 L1304 242.8 L1308 241.8 L1312 235.4 L1316 233.2 L1320 231.4 L1324 227.6 L1328 225.0 L1332 224.4 L1336 219.6 L1340 219.6 L1344 222.8 L1348 221.4 L1352 222.3 L1356 223.4 L1360 229.6 L1364 231.9 L1368 236.5 L1372 237.6 L1376 238.0 L1380 241.8 L1384 243.2 L1388 245.1 L1392 249.4 L1396 252.9 L1400 255.8 L1404 257.2 L1408 260.5 L1412 263.8 L1416 266.5 L1420 270.2 L1424 274.8 L1428 278.7 L1432 278.3 L1436 284.7 L1440 287.9 L1444 292.1 L1448 293.2 L1452 293.3 L1456 293.2 L1460 289.4 L1464 289.4 L1468 287.4 L1472 286.5 L1476 284.4 L1480 282.6 L1484 282.8 L1488 279.8 L1492 278.2 L1496 274.8 L1500 275.8 L1504 272.9 L1508 272.4 L1512 271.9 L1516 270.7 L1520 269.9 L1524 268.8 L1528 267.2 L1532 262.6 L1536 261.8 L1540 260.4 L1544 256.3 L1548 254.4 L1552 252.0 L1556 250.3 L1560 251.3 L1564 247.9 L1568 247.7 L1572 243.6 L1576 244.7 L1580 241.4 L1584 239.4 L1588 240.5 L1592 238.4 L1596 236.4 L1600 237.9 L1604 235.4 L1608 237.8 L1612 239.4 L1616 240.8 L1620 242.7 L1624 242.7 L1628 242.3 L1632 243.1 L1636 246.3 L1640 247.3 L1640 530 Z" fill="url(#mg0)"/></g>
+<g filter="url(#cloud)" fill="#ffffff" opacity="0.92"><ellipse cx="1638" cy="356" rx="208" ry="27"/><ellipse cx="813" cy="352" rx="169" ry="32"/><ellipse cx="952" cy="387" rx="215" ry="39"/><ellipse cx="1442" cy="393" rx="214" ry="24"/><ellipse cx="1449" cy="392" rx="247" ry="32"/><ellipse cx="1185" cy="340" rx="236" ry="32"/><ellipse cx="413" cy="330" rx="240" ry="41"/><ellipse cx="59" cy="380" rx="177" ry="23"/><ellipse cx="429" cy="378" rx="242" ry="21"/><ellipse cx="1006" cy="329" rx="221" ry="27"/><ellipse cx="1486" cy="393" rx="191" ry="41"/><ellipse cx="457" cy="331" rx="204" ry="21"/><ellipse cx="255" cy="354" rx="205" ry="24"/><ellipse cx="-24" cy="385" rx="164" ry="40"/></g>
+<g class="wash wash-2"><path filter="url(#foliage)" d="M-40 620 L-40 361.5 L-36 359.5 L-32 357.8 L-28 354.7 L-24 352.5 L-20 347.3 L-16 345.0 L-12 342.0 L-8 337.8 L-4 333.3 L0 330.8 L4 330.2 L8 329.2 L12 329.0 L16 328.9 L20 326.7 L24 325.7 L28 321.4 L32 322.5 L36 328.7 L40 329.9 L44 334.8 L48 338.1 L52 336.4 L56 341.5 L60 344.3 L64 346.8 L68 352.7 L72 350.9 L76 354.9 L80 354.2 L84 357.8 L88 358.9 L92 358.3 L96 362.1 L100 364.9 L104 367.0 L108 369.8 L112 375.7 L116 377.2 L120 380.0 L124 382.7 L128 385.1 L132 386.2 L136 382.2 L140 380.8 L144 375.8 L148 371.5 L152 368.6 L156 366.6 L160 366.2 L164 363.9 L168 362.9 L172 358.8 L176 356.2 L180 353.7 L184 351.7 L188 347.2 L192 346.0 L196 343.4 L200 341.4 L204 342.0 L208 339.2 L212 340.0 L216 333.5 L220 330.4 L224 328.1 L228 328.9 L232 324.0 L236 320.7 L240 320.6 L244 317.9 L248 316.0 L252 315.5 L256 311.6 L260 310.1 L264 304.9 L268 302.0 L272 303.2 L276 304.5 L280 303.2 L284 305.2 L288 309.5 L292 309.3 L296 313.9 L300 315.1 L304 317.8 L308 318.2 L312 318.3 L316 323.2 L320 327.2 L324 330.6 L328 329.6 L332 332.3 L336 336.0 L340 338.2 L344 339.5 L348 341.4 L352 345.6 L356 348.5 L360 348.5 L364 353.3 L368 353.3 L372 350.4 L376 351.2 L380 349.0 L384 344.8 L388 340.1 L392 336.7 L396 332.1 L400 331.0 L404 328.7 L408 329.3 L412 327.3 L416 323.2 L420 321.1 L424 319.7 L428 317.2 L432 316.0 L436 310.7 L440 309.4 L444 308.2 L448 303.6 L452 302.8 L456 300.1 L460 298.1 L464 294.0 L468 293.5 L472 292.6 L476 290.0 L480 285.2 L484 283.1 L488 284.2 L492 287.4 L496 288.4 L500 286.8 L504 288.6 L508 291.3 L512 291.5 L516 295.8 L520 300.8 L524 299.2 L528 305.5 L532 308.8 L536 311.7 L540 314.3 L544 315.9 L548 320.5 L552 319.2 L556 323.4 L560 325.1 L564 329.6 L568 332.9 L572 334.5 L576 336.4 L580 338.8 L584 340.7 L588 341.3 L592 343.5 L596 347.0 L600 350.7 L604 354.0 L608 353.5 L612 354.8 L616 359.5 L620 365.7 L624 367.1 L628 368.8 L632 370.8 L636 376.2 L640 377.5 L644 378.2 L648 384.9 L652 385.5 L656 386.1 L660 388.0 L664 393.6 L668 393.3 L672 396.7 L676 397.5 L680 401.9 L684 399.9 L688 397.5 L692 397.6 L696 398.9 L700 398.1 L704 395.9 L708 396.0 L712 393.6 L716 390.6 L720 389.8 L724 392.0 L728 389.9 L732 387.7 L736 384.0 L740 384.4 L744 382.7 L748 379.3 L752 379.0 L756 375.8 L760 375.5 L764 373.4 L768 373.1 L772 374.4 L776 371.4 L780 370.7 L784 368.8 L788 365.9 L792 367.1 L796 366.1 L800 365.1 L804 363.3 L808 360.8 L812 361.4 L816 359.1 L820 358.3 L824 358.4 L828 358.6 L832 354.4 L836 353.7 L840 351.6 L844 350.6 L848 347.5 L852 348.4 L856 346.5 L860 343.1 L864 342.2 L868 341.0 L872 338.9 L876 338.3 L880 339.5 L884 335.2 L888 333.7 L892 331.9 L896 330.5 L900 330.4 L904 332.4 L908 331.7 L912 331.1 L916 334.4 L920 331.1 L924 330.7 L928 329.6 L932 331.3 L936 329.4 L940 326.6 L944 323.9 L948 326.4 L952 329.6 L956 326.6 L960 326.2 L964 327.0 L968 330.3 L972 333.2 L976 333.9 L980 334.1 L984 335.1 L988 337.4 L992 336.6 L996 335.9 L1000 336.1 L1004 340.1 L1008 339.7 L1012 341.0 L1016 339.1 L1020 340.4 L1024 340.8 L1028 343.1 L1032 344.4 L1036 345.1 L1040 348.5 L1044 349.2 L1048 346.5 L1052 349.1 L1056 348.9 L1060 349.4 L1064 343.6 L1068 346.7 L1072 344.9 L1076 343.6 L1080 338.7 L1084 338.8 L1088 340.1 L1092 336.3 L1096 335.4 L1100 334.2 L1104 331.6 L1108 331.4 L1112 331.6 L1116 329.9 L1120 329.2 L1124 328.5 L1128 327.8 L1132 327.9 L1136 327.7 L1140 325.4 L1144 324.6 L1148 323.7 L1152 323.5 L1156 327.4 L1160 327.7 L1164 327.8 L1168 329.8 L1172 330.3 L1176 334.6 L1180 334.0 L1184 334.8 L1188 339.0 L1192 340.0 L1196 340.2 L1200 341.7 L1204 339.8 L1208 341.8 L1212 344.0 L1216 344.1 L1220 336.9 L1224 333.8 L1228 333.8 L1232 329.8 L1236 325.5 L1240 323.8 L1244 325.4 L1248 320.6 L1252 319.7 L1256 318.0 L1260 314.9 L1264 313.6 L1268 314.5 L1272 313.6 L1276 311.1 L1280 308.8 L1284 311.8 L1288 311.6 L1292 309.4 L1296 313.0 L1300 314.2 L1304 315.4 L1308 316.4 L1312 321.1 L1316 319.3 L1320 323.5 L1324 327.7 L1328 327.7 L1332 331.9 L1336 330.8 L1340 329.2 L1344 330.2 L1348 334.5 L1352 338.0 L1356 338.5 L1360 338.4 L1364 342.7 L1368 341.9 L1372 345.1 L1376 346.9 L1380 348.1 L1384 351.1 L1388 353.0 L1392 356.7 L1396 359.2 L1400 362.0 L1404 361.8 L1408 364.4 L1412 362.0 L1416 361.7 L1420 363.1 L1424 358.8 L1428 358.1 L1432 356.4 L1436 356.6 L1440 354.3 L1444 354.1 L1448 350.9 L1452 349.8 L1456 343.9 L1460 341.9 L1464 341.0 L1468 339.2 L1472 338.1 L1476 333.9 L1480 330.1 L1484 329.7 L1488 326.1 L1492 325.4 L1496 323.1 L1500 322.8 L1504 318.4 L1508 317.1 L1512 318.4 L1516 314.7 L1520 312.7 L1524 309.4 L1528 310.2 L1532 308.2 L1536 311.0 L1540 305.1 L1544 304.8 L1548 303.7 L1552 303.5 L1556 304.4 L1560 303.2 L1564 304.5 L1568 303.8 L1572 307.0 L1576 306.2 L1580 306.0 L1584 305.2 L1588 305.5 L1592 307.2 L1596 309.6 L1600 312.7 L1604 313.7 L1608 312.5 L1612 312.0 L1616 314.1 L1620 318.5 L1624 319.7 L1628 323.3 L1632 326.0 L1636 327.6 L1640 329.7 L1640 620 Z" fill="url(#mg1)"/></g>
+<g filter="url(#cloud)" fill="#ffffff" opacity="0.92"><ellipse cx="1514" cy="442" rx="184" ry="31"/><ellipse cx="1059" cy="457" rx="198" ry="33"/><ellipse cx="1593" cy="450" rx="180" ry="35"/><ellipse cx="328" cy="436" rx="257" ry="31"/><ellipse cx="887" cy="417" rx="178" ry="32"/><ellipse cx="-64" cy="458" rx="209" ry="22"/><ellipse cx="1029" cy="448" rx="215" ry="28"/><ellipse cx="1173" cy="466" rx="123" ry="22"/><ellipse cx="1117" cy="482" rx="155" ry="30"/><ellipse cx="967" cy="438" rx="171" ry="27"/><ellipse cx="564" cy="457" rx="162" ry="28"/><ellipse cx="1290" cy="418" rx="200" ry="35"/><ellipse cx="458" cy="431" rx="233" ry="25"/><ellipse cx="237" cy="446" rx="218" ry="22"/></g>
+<g class="wash wash-3"><path filter="url(#foliage)" d="M-40 710 L-40 509.0 L-36 508.9 L-32 511.2 L-28 510.1 L-24 507.1 L-20 507.4 L-16 506.8 L-12 505.9 L-8 499.7 L-4 499.7 L0 496.9 L4 494.6 L8 494.7 L12 491.1 L16 490.1 L20 488.6 L24 484.1 L28 482.2 L32 480.3 L36 477.4 L40 471.2 L44 471.2 L48 461.9 L52 462.5 L56 455.3 L60 454.5 L64 447.0 L68 443.1 L72 438.3 L76 434.5 L80 429.2 L84 422.9 L88 419.1 L92 416.3 L96 411.2 L100 406.8 L104 404.8 L108 403.7 L112 400.9 L116 399.8 L120 392.7 L124 390.2 L128 386.8 L132 386.5 L136 379.8 L140 376.3 L144 375.9 L148 375.1 L152 373.9 L156 371.1 L160 366.6 L164 365.4 L168 359.5 L172 364.0 L176 367.6 L180 370.9 L184 373.7 L188 376.3 L192 376.5 L196 376.8 L200 381.6 L204 387.6 L208 391.0 L212 391.7 L216 397.5 L220 397.2 L224 401.9 L228 404.6 L232 412.8 L236 417.7 L240 418.2 L244 422.8 L248 429.4 L252 425.8 L256 422.4 L260 424.0 L264 424.1 L268 422.9 L272 422.5 L276 418.3 L280 414.6 L284 415.6 L288 415.9 L292 410.7 L296 414.5 L300 409.5 L304 413.0 L308 413.4 L312 414.4 L316 417.3 L320 415.7 L324 415.8 L328 420.2 L332 417.1 L336 421.0 L340 423.0 L344 426.1 L348 425.0 L352 425.4 L356 428.1 L360 427.0 L364 428.2 L368 426.4 L372 428.0 L376 431.5 L380 434.2 L384 435.6 L388 439.4 L392 438.1 L396 436.6 L400 438.0 L404 440.7 L408 439.3 L412 441.7 L416 441.3 L420 442.7 L424 445.6 L428 447.7 L432 452.6 L436 452.7 L440 454.6 L444 455.1 L448 455.8 L452 459.0 L456 459.0 L460 455.7 L464 458.4 L468 462.3 L472 460.6 L476 463.4 L480 467.0 L484 467.8 L488 470.4 L492 470.0 L496 474.3 L500 472.3 L504 472.1 L508 472.4 L512 475.8 L516 478.5 L520 483.5 L524 480.7 L528 484.6 L532 483.7 L536 487.1 L540 490.7 L544 491.2 L548 493.3 L552 494.4 L556 495.3 L560 496.3 L564 497.4 L568 498.2 L572 497.4 L576 498.7 L580 500.5 L584 503.5 L588 502.9 L592 502.2 L596 502.8 L600 503.7 L604 503.2 L608 503.5 L612 500.8 L616 502.7 L620 498.2 L624 496.6 L628 491.5 L632 490.6 L636 488.5 L640 486.2 L644 482.6 L648 481.0 L652 480.6 L656 476.7 L660 476.8 L664 476.2 L668 476.8 L672 476.3 L676 473.3 L680 467.5 L684 467.7 L688 464.1 L692 463.3 L696 458.0 L700 458.1 L704 455.6 L708 454.1 L712 453.6 L716 446.0 L720 446.6 L724 443.3 L728 438.0 L732 436.7 L736 430.5 L740 430.6 L744 427.3 L748 426.0 L752 421.9 L756 420.5 L760 416.6 L764 416.4 L768 413.1 L772 407.7 L776 403.3 L780 398.9 L784 398.6 L788 395.2 L792 390.5 L796 384.4 L800 386.0 L804 385.1 L808 382.1 L812 380.9 L816 380.6 L820 378.7 L824 375.9 L828 370.9 L832 371.3 L836 370.4 L840 370.3 L844 366.0 L848 363.4 L852 362.7 L856 362.7 L860 367.2 L864 366.1 L868 366.0 L872 371.3 L876 372.8 L880 373.3 L884 376.9 L888 378.5 L892 379.3 L896 384.7 L900 386.1 L904 390.7 L908 391.2 L912 390.3 L916 396.3 L920 397.0 L924 399.4 L928 400.8 L932 404.3 L936 406.0 L940 410.1 L944 412.6 L948 414.0 L952 418.6 L956 415.1 L960 411.0 L964 406.2 L968 400.0 L972 394.9 L976 390.2 L980 388.0 L984 380.7 L988 382.0 L992 375.4 L996 373.5 L1000 371.5 L1004 370.7 L1008 368.3 L1012 367.3 L1016 368.7 L1020 371.5 L1024 372.9 L1028 375.0 L1032 381.5 L1036 384.5 L1040 389.0 L1044 391.6 L1048 396.1 L1052 401.8 L1056 403.6 L1060 410.4 L1064 411.3 L1068 405.7 L1072 400.9 L1076 397.8 L1080 397.8 L1084 394.8 L1088 392.6 L1092 391.7 L1096 385.7 L1100 383.1 L1104 383.4 L1108 377.4 L1112 372.7 L1116 367.7 L1120 367.8 L1124 365.8 L1128 362.6 L1132 360.7 L1136 359.8 L1140 356.6 L1144 358.6 L1148 359.3 L1152 364.3 L1156 364.8 L1160 367.0 L1164 369.7 L1168 366.3 L1172 363.7 L1176 361.3 L1180 360.6 L1184 363.5 L1188 363.8 L1192 363.7 L1196 368.4 L1200 373.3 L1204 377.3 L1208 376.5 L1212 379.1 L1216 382.9 L1220 385.0 L1224 385.5 L1228 386.4 L1232 391.1 L1236 391.4 L1240 395.2 L1244 399.1 L1248 400.7 L1252 406.6 L1256 407.2 L1260 408.8 L1264 411.3 L1268 413.3 L1272 416.6 L1276 421.4 L1280 424.2 L1284 429.2 L1288 427.9 L1292 431.4 L1296 434.5 L1300 438.6 L1304 443.8 L1308 446.5 L1312 452.1 L1316 455.9 L1320 461.0 L1324 461.7 L1328 466.6 L1332 462.2 L1336 455.8 L1340 453.3 L1344 449.5 L1348 446.5 L1352 439.9 L1356 437.1 L1360 433.4 L1364 434.5 L1368 433.3 L1372 427.7 L1376 426.1 L1380 417.9 L1384 414.1 L1388 410.1 L1392 411.3 L1396 407.3 L1400 403.6 L1404 403.1 L1408 399.1 L1412 395.6 L1416 395.8 L1420 389.7 L1424 386.1 L1428 380.4 L1432 376.7 L1436 379.3 L1440 374.6 L1444 373.5 L1448 365.8 L1452 364.6 L1456 361.3 L1460 361.5 L1464 358.9 L1468 356.7 L1472 357.9 L1476 351.1 L1480 352.5 L1484 346.9 L1488 351.0 L1492 355.5 L1496 355.9 L1500 359.4 L1504 361.6 L1508 363.7 L1512 364.0 L1516 364.3 L1520 368.4 L1524 372.0 L1528 377.0 L1532 379.7 L1536 386.2 L1540 390.3 L1544 387.3 L1548 395.3 L1552 394.4 L1556 399.7 L1560 398.8 L1564 403.4 L1568 407.8 L1572 408.6 L1576 409.0 L1580 415.3 L1584 416.5 L1588 422.9 L1592 423.8 L1596 428.9 L1600 431.8 L1604 432.8 L1608 433.3 L1612 440.0 L1616 446.2 L1620 448.2 L1624 452.1 L1628 454.3 L1632 460.5 L1636 463.9 L1640 463.2 L1640 710 Z" fill="url(#mg2)"/></g>
+<g filter="url(#cloud)" fill="#ffffff" opacity="0.92"><ellipse cx="480" cy="529" rx="237" ry="29"/><ellipse cx="1440" cy="518" rx="167" ry="34"/><ellipse cx="1493" cy="537" rx="152" ry="23"/><ellipse cx="853" cy="519" rx="233" ry="38"/><ellipse cx="230" cy="525" rx="233" ry="33"/><ellipse cx="1351" cy="529" rx="138" ry="26"/><ellipse cx="1329" cy="524" rx="168" ry="29"/><ellipse cx="656" cy="534" rx="249" ry="24"/><ellipse cx="-92" cy="570" rx="243" ry="41"/><ellipse cx="682" cy="571" rx="250" ry="25"/><ellipse cx="1242" cy="563" rx="213" ry="31"/><ellipse cx="420" cy="529" rx="152" ry="22"/><ellipse cx="960" cy="526" rx="233" ry="21"/><ellipse cx="1526" cy="553" rx="249" ry="39"/></g>
+<g class="wash wash-4"><path filter="url(#foliage)" d="M-40 810 L-40 490.7 L-36 491.4 L-32 497.3 L-28 500.1 L-24 503.9 L-20 503.8 L-16 506.4 L-12 503.8 L-8 500.1 L-4 500.2 L0 501.1 L4 499.0 L8 495.6 L12 492.1 L16 488.6 L20 490.2 L24 493.3 L28 488.6 L32 492.4 L36 490.4 L40 488.1 L44 488.0 L48 486.7 L52 487.0 L56 484.4 L60 484.2 L64 487.8 L68 489.9 L72 488.9 L76 492.1 L80 492.3 L84 493.3 L88 495.2 L92 500.0 L96 502.2 L100 502.3 L104 499.9 L108 502.3 L112 507.9 L116 511.2 L120 510.0 L124 511.0 L128 513.0 L132 512.6 L136 514.4 L140 518.3 L144 522.8 L148 521.1 L152 523.3 L156 525.2 L160 528.7 L164 529.4 L168 533.0 L172 535.4 L176 535.7 L180 536.7 L184 537.9 L188 540.9 L192 542.8 L196 544.4 L200 546.0 L204 543.4 L208 549.7 L212 554.3 L216 557.0 L220 554.4 L224 557.6 L228 560.8 L232 561.4 L236 561.8 L240 563.7 L244 568.4 L248 568.7 L252 570.5 L256 571.5 L260 575.8 L264 576.4 L268 575.8 L272 580.5 L276 584.2 L280 582.8 L284 582.3 L288 583.1 L292 582.8 L296 584.9 L300 586.2 L304 588.1 L308 586.4 L312 587.3 L316 589.6 L320 590.5 L324 593.4 L328 595.6 L332 592.5 L336 596.9 L340 601.9 L344 605.1 L348 607.9 L352 609.5 L356 606.7 L360 608.7 L364 606.7 L368 606.1 L372 606.8 L376 604.4 L380 609.6 L384 610.0 L388 610.8 L392 612.6 L396 608.1 L400 609.1 L404 609.4 L408 611.0 L412 614.4 L416 610.5 L420 611.3 L424 613.5 L428 614.1 L432 612.7 L436 614.6 L440 613.4 L444 611.4 L448 612.7 L452 611.5 L456 607.0 L460 606.2 L464 604.6 L468 605.2 L472 610.2 L476 612.4 L480 607.4 L484 612.3 L488 612.0 L492 609.6 L496 610.6 L500 609.3 L504 607.5 L508 611.3 L512 609.2 L516 609.9 L520 610.7 L524 611.7 L528 611.4 L532 612.0 L536 611.8 L540 612.4 L544 609.2 L548 613.7 L552 611.7 L556 611.0 L560 609.6 L564 610.6 L568 614.0 L572 613.5 L576 616.9 L580 614.9 L584 611.3 L588 612.6 L592 611.0 L596 612.0 L600 614.9 L604 617.3 L608 617.3 L612 616.4 L616 614.3 L620 613.8 L624 616.1 L628 612.7 L632 612.3 L636 609.7 L640 609.5 L644 605.4 L648 608.2 L652 609.8 L656 610.4 L660 609.0 L664 611.5 L668 608.3 L672 607.5 L676 604.3 L680 606.5 L684 610.4 L688 608.2 L692 609.7 L696 610.3 L700 609.8 L704 611.3 L708 609.7 L712 607.4 L716 607.7 L720 607.5 L724 606.6 L728 610.3 L732 613.0 L736 612.6 L740 612.8 L744 613.5 L748 610.9 L752 608.9 L756 609.9 L760 610.0 L764 610.1 L768 606.8 L772 602.9 L776 604.6 L780 600.8 L784 600.5 L788 597.1 L792 593.8 L796 596.4 L800 594.3 L804 590.7 L808 589.3 L812 584.8 L816 581.3 L820 577.7 L824 575.1 L828 575.1 L832 575.3 L836 574.7 L840 569.9 L844 566.0 L848 566.1 L852 564.4 L856 564.3 L860 561.1 L864 559.1 L868 555.4 L872 559.0 L876 553.0 L880 548.7 L884 546.7 L888 545.1 L892 543.9 L896 540.2 L900 537.7 L904 534.9 L908 528.6 L912 528.5 L916 523.2 L920 520.8 L924 520.8 L928 516.2 L932 515.8 L936 517.2 L940 514.4 L944 508.4 L948 508.7 L952 510.5 L956 508.8 L960 505.9 L964 503.0 L968 500.0 L972 498.2 L976 499.0 L980 496.3 L984 498.4 L988 499.0 L992 502.5 L996 502.9 L1000 498.8 L1004 500.0 L1008 504.5 L1012 505.5 L1016 510.7 L1020 513.0 L1024 512.6 L1028 514.0 L1032 514.5 L1036 520.6 L1040 518.9 L1044 520.5 L1048 524.7 L1052 527.7 L1056 531.3 L1060 533.3 L1064 535.9 L1068 538.5 L1072 539.8 L1076 537.7 L1080 544.4 L1084 543.8 L1088 544.0 L1092 550.6 L1096 552.8 L1100 552.0 L1104 556.3 L1108 557.0 L1112 559.8 L1116 559.6 L1120 565.8 L1124 563.2 L1128 561.1 L1132 557.6 L1136 554.3 L1140 546.0 L1144 546.7 L1148 545.9 L1152 539.4 L1156 531.5 L1160 526.9 L1164 521.4 L1168 518.8 L1172 517.3 L1176 513.4 L1180 507.8 L1184 505.8 L1188 500.9 L1192 501.2 L1196 500.7 L1200 494.6 L1204 495.6 L1208 490.7 L1212 490.7 L1216 485.8 L1220 486.8 L1224 483.6 L1228 489.0 L1232 491.3 L1236 491.3 L1240 495.4 L1244 498.5 L1248 504.1 L1252 504.2 L1256 504.7 L1260 511.5 L1264 512.4 L1268 517.4 L1272 524.0 L1276 524.8 L1280 523.9 L1284 532.0 L1288 534.2 L1292 541.7 L1296 544.8 L1300 548.2 L1304 554.7 L1308 558.5 L1312 557.2 L1316 559.4 L1320 557.2 L1324 563.7 L1328 568.5 L1332 571.7 L1336 579.4 L1340 581.1 L1344 586.3 L1348 585.6 L1352 589.8 L1356 582.4 L1360 578.1 L1364 575.3 L1368 570.1 L1372 561.4 L1376 557.8 L1380 550.8 L1384 545.5 L1388 541.3 L1392 536.7 L1396 536.2 L1400 533.6 L1404 529.8 L1408 523.6 L1412 514.9 L1416 507.8 L1420 499.8 L1424 499.3 L1428 492.3 L1432 490.9 L1436 480.0 L1440 471.8 L1444 467.0 L1448 463.9 L1452 460.5 L1456 455.0 L1460 453.8 L1464 450.1 L1468 446.1 L1472 438.0 L1476 431.8 L1480 426.4 L1484 421.1 L1488 415.8 L1492 412.7 L1496 410.8 L1500 405.7 L1504 408.1 L1508 409.5 L1512 414.0 L1516 420.5 L1520 423.9 L1524 425.6 L1528 430.9 L1532 436.0 L1536 440.4 L1540 443.3 L1544 451.5 L1548 456.6 L1552 460.7 L1556 465.3 L1560 473.2 L1564 475.3 L1568 479.1 L1572 486.1 L1576 493.3 L1580 496.5 L1584 495.7 L1588 491.6 L1592 486.2 L1596 486.1 L1600 482.3 L1604 476.1 L1608 478.1 L1612 476.7 L1616 473.7 L1620 475.9 L1624 472.8 L1628 472.7 L1632 467.6 L1636 466.3 L1640 467.2 L1640 810 Z" fill="url(#mg3)"/></g>
+<g filter="url(#cloud)" fill="#ffffff" opacity="0.92"><ellipse cx="1519" cy="645" rx="122" ry="36"/><ellipse cx="209" cy="626" rx="213" ry="31"/><ellipse cx="645" cy="670" rx="206" ry="27"/><ellipse cx="354" cy="665" rx="187" ry="36"/><ellipse cx="533" cy="619" rx="195" ry="37"/><ellipse cx="208" cy="660" rx="249" ry="37"/><ellipse cx="1382" cy="607" rx="208" ry="38"/><ellipse cx="-10" cy="624" rx="158" ry="31"/><ellipse cx="661" cy="638" rx="229" ry="20"/><ellipse cx="-1" cy="615" rx="137" ry="22"/><ellipse cx="1654" cy="664" rx="132" ry="31"/><ellipse cx="469" cy="627" rx="169" ry="34"/><ellipse cx="956" cy="631" rx="147" ry="27"/><ellipse cx="123" cy="644" rx="220" ry="28"/></g>
+<g class="wash wash-4"><path filter="url(#foliage)" d="M-40 930 L-40 730.0 L-36 729.9 L-32 729.8 L-28 730.1 L-24 727.0 L-20 727.4 L-16 731.3 L-12 730.9 L-8 733.0 L-4 731.9 L0 728.7 L4 724.6 L8 725.9 L12 727.8 L16 726.5 L20 724.4 L24 722.5 L28 721.1 L32 715.2 L36 714.4 L40 708.9 L44 712.3 L48 711.5 L52 711.3 L56 709.4 L60 709.4 L64 710.1 L68 706.7 L72 706.2 L76 702.4 L80 696.7 L84 693.0 L88 694.1 L92 694.3 L96 690.6 L100 691.7 L104 688.3 L108 687.4 L112 682.8 L116 677.1 L120 673.7 L124 672.8 L128 665.8 L132 663.0 L136 660.3 L140 656.1 L144 654.5 L148 657.8 L152 655.2 L156 655.8 L160 651.4 L164 650.8 L168 647.0 L172 646.4 L176 645.5 L180 644.0 L184 638.4 L188 633.1 L192 633.7 L196 625.4 L200 624.5 L204 621.3 L208 617.9 L212 616.3 L216 618.1 L220 616.5 L224 613.1 L228 609.3 L232 606.7 L236 606.9 L240 606.1 L244 601.5 L248 599.5 L252 597.7 L256 598.9 L260 598.3 L264 593.6 L268 595.8 L272 593.5 L276 587.0 L280 585.0 L284 580.2 L288 573.9 L292 573.4 L296 573.1 L300 567.2 L304 572.5 L308 567.6 L312 570.4 L316 570.1 L320 575.0 L324 580.4 L328 582.2 L332 579.4 L336 584.5 L340 584.0 L344 588.6 L348 587.3 L352 589.0 L356 590.6 L360 595.4 L364 599.1 L368 601.1 L372 604.8 L376 601.0 L380 592.8 L384 587.2 L388 589.2 L392 586.7 L396 586.6 L400 580.5 L404 579.9 L408 578.6 L412 572.4 L416 568.2 L420 569.7 L424 567.3 L428 561.6 L432 556.3 L436 557.9 L440 550.0 L444 548.0 L448 546.2 L452 544.8 L456 538.2 L460 533.6 L464 533.7 L468 534.3 L472 531.3 L476 532.5 L480 528.9 L484 532.8 L488 530.5 L492 524.9 L496 527.4 L500 532.5 L504 530.5 L508 535.8 L512 540.7 L516 539.8 L520 544.8 L524 541.9 L528 544.9 L532 541.7 L536 548.1 L540 550.5 L544 553.1 L548 554.3 L552 559.4 L556 559.4 L560 561.1 L564 565.5 L568 565.9 L572 568.8 L576 574.9 L580 573.9 L584 579.4 L588 580.9 L592 583.3 L596 584.6 L600 586.1 L604 588.1 L608 595.3 L612 598.7 L616 596.9 L620 597.4 L624 606.0 L628 612.2 L632 611.3 L636 612.4 L640 615.4 L644 622.5 L648 622.4 L652 625.3 L656 627.6 L660 632.5 L664 638.6 L668 637.4 L672 642.1 L676 646.1 L680 645.1 L684 651.2 L688 651.1 L692 658.7 L696 665.2 L700 667.8 L704 671.0 L708 671.8 L712 673.5 L716 678.5 L720 678.4 L724 681.1 L728 681.7 L732 683.0 L736 685.9 L740 688.4 L744 692.9 L748 695.9 L752 698.7 L756 700.4 L760 703.0 L764 704.2 L768 703.4 L772 702.1 L776 701.8 L780 706.8 L784 711.3 L788 711.1 L792 713.6 L796 714.9 L800 714.3 L804 715.3 L808 718.9 L812 720.5 L816 720.0 L820 724.0 L824 728.3 L828 727.6 L832 729.8 L836 730.6 L840 730.7 L844 732.2 L848 730.9 L852 731.9 L856 730.6 L860 729.6 L864 731.2 L868 731.1 L872 726.9 L876 728.7 L880 729.4 L884 728.4 L888 730.6 L892 730.0 L896 731.0 L900 729.3 L904 730.3 L908 732.4 L912 731.9 L916 734.5 L920 732.8 L924 733.1 L928 733.7 L932 733.5 L936 731.4 L940 732.6 L944 732.5 L948 732.5 L952 731.7 L956 731.9 L960 730.6 L964 732.7 L968 730.8 L972 728.9 L976 728.7 L980 728.5 L984 730.9 L988 733.3 L992 733.7 L996 734.7 L1000 733.4 L1004 729.3 L1008 727.6 L1012 732.4 L1016 728.7 L1020 727.7 L1024 728.2 L1028 724.5 L1032 730.5 L1036 727.1 L1040 729.0 L1044 732.8 L1048 729.4 L1052 728.4 L1056 728.0 L1060 727.6 L1064 730.1 L1068 728.3 L1072 727.3 L1076 724.8 L1080 726.5 L1084 724.7 L1088 725.5 L1092 723.9 L1096 727.2 L1100 728.6 L1104 728.8 L1108 725.8 L1112 725.4 L1116 727.0 L1120 727.7 L1124 728.5 L1128 724.6 L1132 725.0 L1136 723.9 L1140 729.2 L1144 730.7 L1148 729.6 L1152 731.3 L1156 731.4 L1160 728.3 L1164 731.0 L1168 732.5 L1172 731.7 L1176 730.8 L1180 726.0 L1184 725.7 L1188 720.8 L1192 721.3 L1196 719.4 L1200 718.4 L1204 713.9 L1208 711.5 L1212 710.9 L1216 707.4 L1220 703.4 L1224 696.5 L1228 695.9 L1232 694.8 L1236 691.1 L1240 694.0 L1244 686.5 L1248 686.3 L1252 678.4 L1256 677.8 L1260 678.0 L1264 676.6 L1268 673.7 L1272 671.6 L1276 665.4 L1280 664.3 L1284 663.7 L1288 660.6 L1292 658.2 L1296 653.2 L1300 647.2 L1304 644.3 L1308 639.0 L1312 639.7 L1316 636.1 L1320 635.6 L1324 633.6 L1328 632.8 L1332 626.7 L1336 625.1 L1340 622.0 L1344 621.8 L1348 616.3 L1352 615.2 L1356 617.2 L1360 624.5 L1364 626.7 L1368 626.3 L1372 626.5 L1376 627.5 L1380 631.0 L1384 628.0 L1388 633.4 L1392 635.5 L1396 636.5 L1400 640.8 L1404 645.8 L1408 647.5 L1412 641.3 L1416 638.7 L1420 639.4 L1424 641.0 L1428 638.4 L1432 634.9 L1436 627.8 L1440 623.2 L1444 621.0 L1448 621.3 L1452 616.9 L1456 618.3 L1460 618.7 L1464 616.5 L1468 612.7 L1472 612.9 L1476 610.8 L1480 613.0 L1484 608.3 L1488 605.0 L1492 604.7 L1496 601.6 L1500 596.4 L1504 588.3 L1508 588.5 L1512 583.8 L1516 576.8 L1520 575.0 L1524 568.0 L1528 569.1 L1532 564.3 L1536 559.2 L1540 556.3 L1544 555.0 L1548 548.6 L1552 548.3 L1556 543.7 L1560 539.6 L1564 535.5 L1568 532.9 L1572 530.8 L1576 532.9 L1580 525.5 L1584 524.1 L1588 523.0 L1592 514.5 L1596 512.0 L1600 508.2 L1604 508.5 L1608 508.3 L1612 505.3 L1616 504.7 L1620 500.4 L1624 500.6 L1628 497.6 L1632 498.5 L1636 502.7 L1640 502.2 L1640 930 Z" fill="url(#mg4)"/></g>
+<g filter="url(#cloud)" fill="#ffffff" opacity="0.92"><ellipse cx="44" cy="738" rx="172" ry="33"/><ellipse cx="1309" cy="752" rx="232" ry="33"/><ellipse cx="677" cy="751" rx="189" ry="35"/><ellipse cx="657" cy="773" rx="185" ry="25"/><ellipse cx="865" cy="773" rx="130" ry="29"/><ellipse cx="667" cy="786" rx="251" ry="28"/><ellipse cx="1516" cy="780" rx="157" ry="30"/><ellipse cx="122" cy="781" rx="213" ry="39"/><ellipse cx="1326" cy="771" rx="223" ry="32"/><ellipse cx="86" cy="766" rx="121" ry="23"/><ellipse cx="1294" cy="729" rx="133" ry="22"/><ellipse cx="1485" cy="738" rx="123" ry="38"/><ellipse cx="118" cy="783" rx="214" ry="37"/><ellipse cx="1614" cy="765" rx="232" ry="21"/></g>
+<g filter="url(#cloud)" fill="#ffffff" opacity="0.95"><ellipse cx="1281" cy="881" rx="264" ry="33"/><ellipse cx="1248" cy="923" rx="154" ry="40"/><ellipse cx="915" cy="913" rx="185" ry="35"/><ellipse cx="350" cy="892" rx="271" ry="42"/><ellipse cx="561" cy="870" rx="203" ry="43"/><ellipse cx="50" cy="880" rx="307" ry="42"/><ellipse cx="1245" cy="846" rx="260" ry="53"/><ellipse cx="1113" cy="882" rx="225" ry="49"/><ellipse cx="1515" cy="845" rx="160" ry="52"/><ellipse cx="1550" cy="882" rx="218" ry="52"/><ellipse cx="235" cy="857" rx="177" ry="48"/><ellipse cx="467" cy="853" rx="260" ry="59"/></g>
+
+        <!-- 글이 놓이는 오른쪽에 옅은 안개를 한 겹 더 -->
+        <linearGradient id="textMist" x1="0" y1="0" x2="1" y2="0">
+          <stop offset=".5" stop-color="#edf0f2" stop-opacity="0"/>
+          <stop offset=".78" stop-color="#edf0f2" stop-opacity=".78"/>
+          <stop offset="1" stop-color="#edf0f2" stop-opacity=".9"/>
+        </linearGradient>
+        <rect width="1600" height="900" fill="url(#textMist)"/>
+      </svg>
+    </div>
+
+    <span class="seal hero-seal" aria-hidden="true" style="width:2.6rem;height:2.6rem;font-size:.85rem">太白</span>
+
+    <div class="hero-text">
+      <div class="hero-side">
+        <p>여러 치료를 거쳐도 반복되는 증상을, 지금까지의 경과부터 함께 봅니다. 검사 결과와 이전 치료 기록을 가져오시면 더 정확히 살필 수 있습니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-ink" href="#inquiry">진료 문의·예약</a>
+          <a class="btn btn-line" href="#finder">증상으로 진료 분야 찾기</a>
+        </div>
+      </div>
+      <h1 id="hero-title">오래된 증상을<br><b>천천히 풀어갑니다</b></h1>
+    </div>
+  </section>
+
+  <!-- 첫 화면 실용 정보 -->
+  <section class="facts" aria-label="진료 기본 정보">
+    <dl class="wrap facts-in">
+      <a class="fact" href="#visit">
+        <dt>오늘 진료</dt>
+        <dd id="fact-today">평일 10:00–19:00</dd>
+      </a>
+      <a class="fact" href="#visit">
+        <dt>위치</dt>
+        <dd><span class="ph">[교체] 강원 태백시 ○○로 00, 3층</span></dd>
+      </a>
+      <a class="fact" href="tel:000-0000-0000">
+        <dt>전화 문의</dt>
+        <dd><span class="ph">[교체] 000-0000-0000</span></dd>
+      </a>
+    </dl>
+  </section>
+
+  <!-- 진료 분야 + 증상 찾기 -->
+  <section class="sec" id="finder" aria-labelledby="finder-title">
+    <div class="wrap finder">
+      <div>
+        <div class="sec-head">
+          <h2 id="finder-title">어떤 증상으로 오시나요?</h2>
+          <p>증상이나 질환 이름을 적으면 맞는 진료 분야를 표시해 드립니다. 여러 분야에 걸쳐 있어도 한 번에 함께 봅니다.</p>
+        </div>
+        <form class="search" role="search" onsubmit="return false">
+          <label for="q">증상 또는 질환명</label>
+          <div class="search-row">
+            <input id="q" type="search" placeholder="예: 소화불량, 불면, 아토피" autocomplete="off">
+          </div>
+          <p class="search-note">이름이나 연락처는 적지 마세요. 검색 결과는 진단이 아닙니다.</p>
+          <p class="search-result" id="search-result" aria-live="polite"></p>
+          <div class="tags" aria-label="자주 찾는 증상">
+            <button type="button">소화불량</button>
+            <button type="button">불면</button>
+            <button type="button">과민성 대장</button>
+            <button type="button">두통</button>
+            <button type="button">생리통</button>
+            <button type="button">아토피</button>
+          </div>
+        </form>
+      </div>
+
+      <ul class="depts" id="depts">
+        <li class="dept" id="dept-digest" data-k="소화 소화불량 위염 역류 속쓰림 복통 변비 설사 과민성 대장 장 더부룩 체기 식욕">
+          <details><summary><span class="hanja" aria-hidden="true">脾</span><div><h3>소화기 질환</h3><p>오래된 소화불량, 역류성 식도염, 과민성 대장 증상</p></div></summary>
+          <div class="dept-more"><p><span class="ph">[교체] 소화기 질환 진료 방식·기간·비용 안내</span></p><a href="#inquiry" data-dept="소화기 질환">소화기 질환 진료 문의하기</a></div></details></li>
+        <li class="dept" id="dept-sleep" data-k="불면 수면 잠 불안 우울 두근 공황 두통 어지럼 이명 자율신경 스트레스 신경">
+          <details><summary><span class="hanja" aria-hidden="true">神</span><div><h3>수면·신경</h3><p>불면, 두통과 어지럼, 이명, 긴장으로 인한 두근거림</p></div></summary>
+          <div class="dept-more"><p><span class="ph">[교체] 수면·신경 진료 방식·기간·비용 안내</span></p><a href="#inquiry" data-dept="수면·신경">수면·신경 진료 문의하기</a></div></details></li>
+        <li class="dept" id="dept-skin" data-k="피부 아토피 습진 두드러기 여드름 건선 지루 가려움 피부염">
+          <details><summary><span class="hanja" aria-hidden="true">膚</span><div><h3>피부 질환</h3><p>아토피, 만성 습진, 두드러기, 반복되는 여드름</p></div></summary>
+          <div class="dept-more"><p><span class="ph">[교체] 피부 질환 진료 방식·기간·비용 안내</span></p><a href="#inquiry" data-dept="피부 질환">피부 질환 진료 문의하기</a></div></details></li>
+        <li class="dept" id="dept-women" data-k="생리 생리통 월경 갱년기 난임 냉 산후 여성 생리불순 다낭성">
+          <details><summary><span class="hanja" aria-hidden="true">女</span><div><h3>여성 건강</h3><p>생리통과 생리불순, 갱년기 증상, 산후 회복</p></div></summary>
+          <div class="dept-more"><p><span class="ph">[교체] 여성 건강 진료 방식·기간·비용 안내</span></p><a href="#inquiry" data-dept="여성 건강">여성 건강 진료 문의하기</a></div></details></li>
+        <li class="dept" id="dept-child" data-k="소아 아이 어린이 성장 비염 감기 면역 식욕부진 야뇨 키">
+          <details><summary><span class="hanja" aria-hidden="true">兒</span><div><h3>소아 성장·면역</h3><p>잦은 감기와 비염, 식욕 부진, 성장 상담</p></div></summary>
+          <div class="dept-more"><p><span class="ph">[교체] 소아 성장·면역 진료 방식·기간·비용 안내</span></p><a href="#inquiry" data-dept="소아 성장·면역">소아 성장·면역 진료 문의하기</a></div></details></li>
+        <li class="dept" id="dept-pain" data-k="통증 허리 목 어깨 무릎 관절 근육 디스크 오십견 손목 저림 담">
+          <details><summary><span class="hanja" aria-hidden="true">筋</span><div><h3>통증·근골격</h3><p>목·허리·어깨의 만성 통증, 저림, 오래 남은 부상</p></div></summary>
+          <div class="dept-more"><p><span class="ph">[교체] 통증·근골격 진료 방식·기간·비용 안내</span></p><a href="#inquiry" data-dept="통증·근골격">통증·근골격 진료 문의하기</a></div></details></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 첫 방문 과정 -->
+  <section class="sec steps-sec" id="first-visit" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="steps-title">처음 오시면 이렇게 진행됩니다</h2>
+        <p>첫 진료는 이야기를 듣는 데 시간을 가장 많이 씁니다. 약 60분을 예상해 주세요.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>문의 남기기</h3><p>지금 불편한 증상과 언제부터인지 간단히 적어 주세요. 알고 있는 만큼만 적어도 됩니다.</p></li>
+        <li><h3>경과 듣기</h3><p>증상이 시작된 때부터 지금까지, 무엇이 좋아지고 무엇이 남았는지 순서대로 여쭙니다.</p></li>
+        <li><h3>진찰과 기록 확인</h3><p>맥진·복진 등 한의학 진찰과 함께 가져오신 검사 결과와 복용 중인 약을 확인합니다.</p></li>
+        <li><h3>치료 계획 설명</h3><p>치료 방법과 예상 기간, 비용을 먼저 설명드리고 동의하신 뒤 시작합니다.</p></li>
+      </ol>
+      <div class="inquiry" id="inquiry">
+        <div class="inquiry-intro">
+          <h3 id="inquiry-title">진료 문의·예약</h3>
+          <p>이름과 연락처를 남겨 주시면 전화로 진료 일정을 잡아 드립니다. 진료일에는 그날 안에 연락드립니다. <span class="ph">[확인 필요]</span></p>
+          <p class="inquiry-alt">바로 통화하려면 <a href="tel:000-0000-0000">000-0000-0000</a> <span class="ph">[교체]</span></p>
+        </div>
+
+        <form class="inquiry-form" id="inquiry-form" novalidate data-endpoint="" aria-labelledby="inquiry-title">
+          <div class="field">
+            <label for="f-name">이름 <span class="req">필수</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="30" aria-describedby="f-name-err">
+            <p class="field-err" id="f-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-tel">연락처 <span class="req">필수</span></label>
+            <input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="010-0000-0000" aria-describedby="f-tel-err">
+            <p class="field-err" id="f-tel-err"></p>
+          </div>
+          <fieldset class="field field-wide">
+            <legend>연락받기 편한 시간</legend>
+            <div class="choices">
+              <label><input type="radio" name="call_time" value="언제든" checked> 언제든</label>
+              <label><input type="radio" name="call_time" value="오전"> 오전</label>
+              <label><input type="radio" name="call_time" value="오후"> 오후</label>
+              <label><input type="radio" name="call_time" value="저녁"> 저녁</label>
+            </div>
+          </fieldset>
+          <div class="field field-wide field-dept">
+            <label for="f-dept">진료 분야</label>
+            <select id="f-dept" name="dept">
+              <option value="">아직 모르겠어요</option>
+              <option>소화기 질환</option><option>수면·신경</option><option>피부 질환</option>
+              <option>여성 건강</option><option>소아 성장·면역</option><option>통증·근골격</option>
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label for="f-memo">불편한 증상 <span class="opt">선택</span></label>
+            <textarea id="f-memo" name="memo" rows="4" maxlength="500" aria-describedby="f-memo-help"></textarea>
+            <p class="field-help" id="f-memo-help">언제부터, 어떤 치료를 받아 봤는지 알고 있는 만큼만 적어 주세요. <span id="f-memo-count">0</span>/500</p>
+          </div>
+
+          <div class="consents field-wide">
+            <div class="consent">
+              <label><input type="checkbox" name="agree_privacy" id="f-agree" required aria-describedby="f-agree-err"> <span>개인정보 수집·이용에 동의합니다 <span class="req">필수</span></span></label>
+              <p class="field-err" id="f-agree-err"></p>
+              <details><summary>내용 보기</summary>
+                <p>수집 항목: 이름, 연락처, 연락받기 편한 시간, 진료 분야<br>이용 목적: 진료 문의 답변과 예약 안내<br>보관 기간: <span class="ph">[교체] 문의 처리 후 1년</span>, 이후 파기<br>동의하지 않을 수 있으며, 이 경우 전화로 문의해 주세요.</p>
+              </details>
+            </div>
+            <div class="consent" id="consent-health" hidden>
+              <label><input type="checkbox" name="agree_health" id="f-agree-health" aria-describedby="f-agree-health-err"> <span>증상 등 건강 정보 처리에 동의합니다 <span class="req">증상을 적으면 필수</span></span></label>
+              <p class="field-err" id="f-agree-health-err"></p>
+              <details><summary>내용 보기</summary>
+                <p>건강 정보는 법에서 정한 민감정보라 따로 동의를 받습니다.<br>수집 항목: 불편한 증상에 적은 내용<br>이용 목적: 상담 준비<br>보관 기간: <span class="ph">[교체] 문의 처리 후 1년</span>, 이후 파기<br>동의하지 않으면 증상 칸을 비우고 보내 주세요.</p>
+              </details>
+            </div>
+          </div>
+
+          <div class="hp" aria-hidden="true"><label>비워 두세요 <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="form-foot field-wide">
+            <button class="btn btn-ink" type="submit">문의 보내기</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="inquiry-done" id="inquiry-done" tabindex="-1" hidden>
+          <h3>문의를 보냈습니다</h3>
+          <p>남겨 주신 번호로 전화드리겠습니다. 진료일에는 그날 안에 연락드립니다. <span class="ph">[확인 필요]</span></p>
+          <p class="draft-note" id="draft-note" hidden><span class="ph">[시안] 접수처가 아직 연결되지 않아 실제로 전송되지는 않았습니다.</span></p>
+          <button class="btn btn-line" type="button" id="inquiry-again">문의 하나 더 남기기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 원장 -->
+  <section class="sec" id="doctor" aria-labelledby="doctor-title">
+    <div class="wrap doctor">
+      <figure class="portrait" style="margin:0">
+        <img src="images/doctor.webp" width="864" height="1152" loading="lazy" decoding="async"
+             alt="흰 가운을 입은 원장이 한약장과 창호가 있는 진료실 책상 앞에 앉아 웃고 있는 그림">
+      </figure>
+      <div>
+        <p class="role">대표원장 · 한의학 박사 <span class="ph">[교체]</span></p>
+        <h2 id="doctor-title"><span class="ph">[교체] 김○○</span></h2>
+        <p class="lead">한 가지 증상을 따로 떼어 보지 않으려 합니다. 소화가 안 되는 것과 잠을 설치는 것이 같은 뿌리에서 오는 경우가 많기 때문입니다. 이전 치료에서 무엇이 도움이 됐고 무엇이 아니었는지부터 듣고, 그다음 치료를 정합니다.</p>
+        <ul class="career">
+          <li><span class="ph">[교체] ○○대학교 한의과대학 졸업</span></li>
+          <li><span class="ph">[교체] ○○대학교 대학원 한의학 박사</span></li>
+          <li><span class="ph">[교체] 전) ○○한방병원 진료과장</span></li>
+          <li><span class="ph">[교체] 현) 태백산 한의원 대표원장</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 자주 묻는 질문 -->
+  <section class="sec" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="wrap faq-grid">
+      <div class="sec-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <p>여기에 없는 내용은 전화나 문의 양식으로 물어 주세요.</p>
+      </div>
+      <div class="faq">
+        <details><summary>건강보험이 적용되나요?</summary><p>침, 뜸, 부항 등 기본 치료는 건강보험이 적용됩니다. 한약과 일부 약침은 비급여이며, 진료 전에 비용을 먼저 안내드립니다. <span class="ph">[확인 필요]</span></p></details>
+        <details><summary>첫 진료는 얼마나 걸리나요?</summary><p>상담과 진찰을 포함해 약 60분입니다. 두 번째 방문부터는 보통 30분 안팎입니다.</p></details>
+        <details><summary>무엇을 가져가면 좋을까요?</summary><p>최근 검사 결과지, 복용 중인 약 이름(약 봉투 사진도 괜찮습니다), 이전에 받은 치료 기록이 있으면 가져와 주세요. 없어도 진료는 가능합니다.</p></details>
+        <details><summary>주차할 수 있나요?</summary><p><span class="ph">[교체] 건물 지하 주차장 2시간 무료</span></p></details>
+        <details><summary>다른 병원 치료와 함께 받아도 되나요?</summary><p>대부분 함께 받으실 수 있습니다. 복용 중인 약을 알려 주시면 한약과 겹치거나 주의할 점이 있는지 확인합니다.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 비대면 -->
+  <section class="sec remote" id="remote" aria-labelledby="remote-title">
+    <svg class="remote-art" viewBox="0 0 600 400" aria-hidden="true">
+      <g filter="url(#bleed)" fill="#f7f8f9">
+        <path d="M0 400 C60 340 110 300 160 240 C200 190 230 150 270 120 C300 100 320 120 340 160 C370 220 400 260 450 290 C500 320 550 330 600 340 L600 400 Z"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <div>
+        <h2 id="remote-title">멀리 계셔도 먼저 상담할 수 있습니다</h2>
+        <p>거리 때문에 망설이고 있다면 지금 증상과 그동안의 진료 과정을 남겨 주세요. 원장이 직접 읽고 비대면 진료가 가능한지, 내원이 필요한지 알려 드립니다.</p>
+        <a class="btn btn-line" href="#inquiry">비대면 진료 가능 여부 문의</a>
+      </div>
+      <ul aria-label="적어 주시면 좋은 내용">
+        <li>성별과 나이, 가장 불편한 증상</li>
+        <li>증상이 시작된 때와 반복되는 모습</li>
+        <li>가지고 있는 검사 결과와 진료 기록</li>
+        <li>복용 중인 약, 이전 치료 뒤 달라진 점</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 칼럼 -->
+  <section class="sec" id="notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="notes-title">진료실 노트</h2>
+        <p>진료에서 자주 받는 질문을 고전 의서와 최근 연구로 풀어 씁니다.</p>
+      </div>
+      <ul class="notes">
+        <li><a href="#notes"><time datetime="2026-12-10">2026년 12월 10일</time><div><h3>속이 더부룩한 것과 잠을 설치는 것은 왜 함께 올까</h3><p>『동의보감』의 비위(脾胃)와 수면에 관한 기록을 오늘의 장-뇌 연구와 나란히 읽어 봅니다.</p></div></a></li>
+        <li><a href="#notes"><time datetime="2026-11-26">2026년 11월 26일</time><div><h3>겨울 산바람과 두통</h3><p>찬 바람을 맞으면 심해지는 두통을 한의학에서는 어떻게 나누어 보는지 정리했습니다.</p></div></a></li>
+        <li><a href="#notes"><time datetime="2026-11-12">2026년 11월 12일</time><div><h3>한약을 먹는 동안 피해야 할 음식, 정말 있을까</h3><p>흔히 듣는 금기 음식 이야기 가운데 근거가 있는 것과 없는 것을 나눠 봅니다.</p></div></a></li>
+      </ul>
+      <a class="more" href="#notes">진료실 노트 전체 보기</a>
+    </div>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section class="sec steps-sec" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="visit-title">오시는 길과 진료시간</h2></div>
+      <div class="visit">
+        <figure class="map" style="margin:0">
+          <svg viewBox="0 0 600 450" role="img" aria-labelledby="map-t" style="width:100%;height:100%;display:block">
+          <title id="map-t">태백산 한의원 위치 안내 그림: 중앙로와 시장길이 만나는 사거리 북동쪽 건물 3층, 건너편에 공영주차장, 남쪽에 버스정류장</title>
+          <rect width="600" height="450" fill="#eef1f3"/>
+          <!-- 블록 -->
+          <g fill="#f7f8f9" stroke="#dde3e8">
+            <rect x="4" y="4" width="152" height="122" rx="4"/><rect x="190" y="4" width="146" height="122" rx="4"/>
+            <rect x="370" y="4" width="226" height="102" rx="4"/>
+            <rect x="4" y="160" width="152" height="106" rx="4"/><rect x="190" y="160" width="146" height="96" rx="4"/>
+            <rect x="4" y="300" width="152" height="146" rx="4"/><rect x="190" y="290" width="146" height="156" rx="4"/>
+            <rect x="370" y="290" width="226" height="156" rx="4"/>
+          </g>
+          <!-- 공원 -->
+          <rect x="370" y="144" width="226" height="112" rx="6" fill="#dfe8e4" stroke="#cfdcd6"/>
+          <g fill="#c9d9d1"><circle cx="420" cy="180" r="9"/><circle cx="446" cy="214" r="11"/><circle cx="545" cy="176" r="8"/><circle cx="566" cy="226" r="10"/><circle cx="500" cy="236" r="7"/></g>
+          <path d="M392 248 C440 210 500 230 584 160" stroke="#f2f5f3" stroke-width="4" fill="none" stroke-dasharray="1 6" stroke-linecap="round"/>
+          <!-- 개천 -->
+          <path d="M-10 286 C60 278 110 292 170 284" stroke="#cbd8e1" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <!-- 건물 -->
+          <g fill="#e6eaee" stroke="#d3dae0" stroke-width=".8"><rect x="104" y="55" width="33" height="20" rx="1.5"/><rect x="13" y="69" width="34" height="28" rx="1.5"/><rect x="125" y="30" width="21" height="13" rx="1.5"/><rect x="70" y="41" width="17" height="23" rx="1.5"/><rect x="83" y="41" width="26" height="15" rx="1.5"/><rect x="62" y="45" width="14" height="18" rx="1.5"/><rect x="30" y="19" width="19" height="24" rx="1.5"/><rect x="212" y="26" width="18" height="26" rx="1.5"/><rect x="222" y="37" width="14" height="12" rx="1.5"/><rect x="233" y="50" width="19" height="17" rx="1.5"/><rect x="219" y="98" width="20" height="18" rx="1.5"/><rect x="234" y="12" width="20" height="24" rx="1.5"/><rect x="217" y="28" width="25" height="25" rx="1.5"/><rect x="418" y="48" width="22" height="14" rx="1.5"/><rect x="414" y="53" width="33" height="12" rx="1.5"/><rect x="421" y="49" width="16" height="21" rx="1.5"/><rect x="399" y="71" width="29" height="22" rx="1.5"/><rect x="17" y="198" width="29" height="17" rx="1.5"/><rect x="118" y="217" width="14" height="23" rx="1.5"/><rect x="56" y="214" width="14" height="25" rx="1.5"/><rect x="67" y="171" width="32" height="12" rx="1.5"/><rect x="25" y="197" width="19" height="18" rx="1.5"/><rect x="75" y="211" width="28" height="23" rx="1.5"/><rect x="295" y="225" width="30" height="20" rx="1.5"/><rect x="306" y="184" width="17" height="23" rx="1.5"/><rect x="207" y="179" width="15" height="25" rx="1.5"/><rect x="274" y="189" width="24" height="28" rx="1.5"/><rect x="231" y="225" width="18" height="22" rx="1.5"/><rect x="49" y="393" width="31" height="14" rx="1.5"/><rect x="32" y="408" width="24" height="21" rx="1.5"/><rect x="102" y="394" width="16" height="16" rx="1.5"/><rect x="30" y="398" width="23" height="27" rx="1.5"/><rect x="86" y="374" width="15" height="14" rx="1.5"/><rect x="40" y="400" width="26" height="13" rx="1.5"/><rect x="115" y="338" width="33" height="23" rx="1.5"/><rect x="214" y="303" width="28" height="25" rx="1.5"/><rect x="259" y="381" width="34" height="13" rx="1.5"/><rect x="289" y="329" width="20" height="16" rx="1.5"/><rect x="209" y="317" width="34" height="25" rx="1.5"/><rect x="215" y="303" width="27" height="23" rx="1.5"/><rect x="214" y="354" width="27" height="21" rx="1.5"/><rect x="262" y="412" width="33" height="17" rx="1.5"/><rect x="498" y="331" width="29" height="22" rx="1.5"/><rect x="479" y="411" width="23" height="27" rx="1.5"/><rect x="472" y="341" width="18" height="15" rx="1.5"/><rect x="462" y="319" width="34" height="27" rx="1.5"/><rect x="445" y="361" width="16" height="27" rx="1.5"/><rect x="468" y="304" width="31" height="28" rx="1.5"/><rect x="454" y="389" width="25" height="13" rx="1.5"/><rect x="500" y="329" width="31" height="20" rx="1.5"/></g>
+          <!-- 도로: 테두리 → 흰 길 -->
+          <g fill="none" stroke-linecap="round">
+            <g stroke="#cbd3da"><path d="M-10 143 L610 143" stroke-width="24"/><path d="M173 -10 L173 460" stroke-width="24"/>
+              <path d="M353 -10 L353 460" stroke-width="14"/><path d="M-10 278 L610 273" stroke-width="14"/><path d="M370 125 L596 125" stroke-width="10"/></g>
+            <g stroke="#ffffff"><path id="rd-main" d="M-10 143 L610 143" stroke-width="20"/><path id="rd-mkt" d="M173 460 L173 -10" stroke-width="20"/>
+              <path id="rd-3" d="M353 460 L353 -10" stroke-width="10"/><path id="rd-4" d="M-10 278 L610 273" stroke-width="10"/><path d="M370 125 L596 125" stroke-width="6"/></g>
+            <path d="M-10 143 L610 143 M173 -10 L173 460" stroke="#e3e8ec" stroke-width="1" stroke-dasharray="8 8"/>
+          </g>
+          <!-- 횡단보도 -->
+          <g fill="#e3e8ec"><rect x="186" y="133" width="3" height="20"/><rect x="191" y="133" width="3" height="20"/><rect x="196" y="133" width="3" height="20"/>
+            <rect x="163" y="156" width="20" height="3"/><rect x="163" y="161" width="20" height="3"/><rect x="163" y="166" width="20" height="3"/></g>
+          <!-- 도로 이름 -->
+          <g font-family="IBM Plex Sans KR, sans-serif" font-size="11" fill="#5f6b75" letter-spacing=".5">
+            <text dy="4"><textPath href="#rd-main" startOffset="10%">중앙로</textPath></text>
+            <text dy="4"><textPath href="#rd-main" startOffset="72%">중앙로</textPath></text>
+            <text dy="4"><textPath href="#rd-mkt" startOffset="12%">시장길</textPath></text>
+            <text dy="3" font-size="9.5"><textPath href="#rd-4" startOffset="70%">개천로</textPath></text>
+          </g>
+          <!-- 장소 -->
+          <g font-family="IBM Plex Sans KR, sans-serif" font-size="10.5" fill="#46535e">
+            <text x="483" y="203" text-anchor="middle" fill="#5d7a6c">근린공원</text>
+            <g transform="translate(232 196)"><rect x="-11" y="-11" width="22" height="22" rx="4" fill="#3e5f63"/><text y="4.5" text-anchor="middle" fill="#fff" font-weight="600" font-size="13">P</text><text x="16" y="4" fill="#46535e">공영주차장</text></g>
+            <g transform="translate(120 300)"><rect x="-10" y="-10" width="20" height="20" rx="10" fill="#46535e"/><path d="M-4.5 -4 h9 v7 h-9 z M-3 3 v2 M3 3 v2" stroke="#fff" stroke-width="1.6" fill="none"/><text x="15" y="4">버스정류장</text></g>
+            <g transform="translate(300 330)"><rect x="-9" y="-9" width="18" height="18" rx="4" fill="#aeb8c0"/><path d="M0 -5 v10 M-5 0 h10" stroke="#fff" stroke-width="2.2"/><text x="14" y="4">약국</text></g>
+            <g transform="translate(440 60)"><rect x="-9" y="-9" width="18" height="18" rx="4" fill="#aeb8c0"/><text y="4" text-anchor="middle" fill="#fff" font-weight="600" font-size="10">₩</text><text x="14" y="4">은행</text></g>
+          </g>
+          <!-- 병원 위치 -->
+          <rect x="196" y="72" width="34" height="38" rx="2" fill="#f0dcd8" stroke="#a8382a" stroke-width="1.5"/>
+          <g transform="translate(213 82)">
+            <path d="M0 0 C-12 -14 -14 -20 -14 -26 A14 14 0 0 1 14 -26 C14 -20 12 -14 0 0 Z" fill="#a8382a"/>
+            <circle cy="-26" r="5" fill="#f7f8f9"/>
+          </g>
+          <g transform="translate(238 30)">
+            <rect width="122" height="40" rx="5" fill="#ffffff" stroke="#d9dfe4"/>
+            <text x="10" y="17" font-family="Noto Serif KR, serif" font-size="13" font-weight="700" fill="#24303a">태백산 한의원</text>
+            <text x="10" y="32" font-family="IBM Plex Sans KR, sans-serif" font-size="10" fill="#5f6b75">○○빌딩 3층</text>
+          </g>
+          <!-- 방위·축척 -->
+          <g transform="translate(570 36)" font-family="IBM Plex Sans KR, sans-serif">
+            <circle r="15" fill="#ffffff" stroke="#d9dfe4"/><path d="M0 -10 L5 4 L0 1 L-5 4 Z" fill="#24303a"/><text y="12" text-anchor="middle" font-size="7" fill="#5f6b75">N</text>
+          </g>
+          <g transform="translate(470 428)" font-family="IBM Plex Sans KR, sans-serif" font-size="9" fill="#46535e">
+            <path d="M0 0 v-4 M0 0 h60 v-4" stroke="#46535e" stroke-width="1.5" fill="none"/><text x="66" y="1">50m</text>
+          </g>
+        </svg>
+          <figcaption>[교체] 실제 주소가 정해지면 네이버·카카오 지도로 바꿔 주세요</figcaption>
+        </figure>
+        <div>
+          <h3>주소</h3>
+          <address><span class="ph">[교체] 강원특별자치도 태백시 ○○로 00, ○○빌딩 3층</span></address>
+          <div class="visit-links">
+            <a href="#visit">네이버 지도</a><a href="#visit">카카오맵</a><a href="tel:000-0000-0000">전화하기</a>
+          </div>
+          <h3>진료시간</h3>
+          <table class="hours" id="hours">
+            <tbody>
+              <tr data-days="1,2,3,5"><th scope="row">월·화·수·금</th><td>10:00–19:00</td></tr>
+              <tr data-days="4"><th scope="row">목요일</th><td>10:00–21:00 (야간)</td></tr>
+              <tr data-days="6"><th scope="row">토요일</th><td>09:00–14:00 (점심시간 없음)</td></tr>
+              <tr data-days="0"><th scope="row">일요일·공휴일</th><td>휴진</td></tr>
+              <tr><th scope="row">점심시간</th><td>13:00–14:00 (평일)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#top"><span class="seal" aria-hidden="true">太白</span><span class="brand-name">태백산 한의원</span></a>
+      <ul class="foot-links">
+        <li><a href="#inquiry">진료 문의·예약</a></li>
+        <li><a href="#first-visit">첫 방문 안내</a></li>
+        <li><a href="#faq">비용 안내</a></li>
+        <li><a href="#privacy">개인정보처리방침</a></li>
+        <li><a href="#terms">이용약관</a></li>
+      </ul>
+    </div>
+    <div class="foot-info">
+      <p>상호 태백산 한의원 | 대표 <span class="ph">[교체]</span> | 사업자등록번호 <span class="ph">[교체]</span></p>
+      <p>주소 <span class="ph">[교체]</span> | 전화 <span class="ph">[교체]</span></p>
+      <p>© 2026 태백산 한의원</p>
+    </div>
+    <div class="legal">
+      <details id="privacy"><summary>개인정보처리방침</summary><p><span class="ph">[교체] 개인정보처리방침 전문 — 수집 항목, 이용 목적, 보관 기간, 파기 방법, 개인정보 보호책임자 연락처</span></p></details>
+      <details id="terms"><summary>이용약관</summary><p><span class="ph">[교체] 홈페이지 이용약관 전문</span></p></details>
+    </div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="빠른 연락">
+  <a href="#inquiry">진료 문의·예약</a>
+  <a href="tel:000-0000-0000">전화</a>
+  <a href="#visit">길찾기</a>
+</nav>
+
+<script>
+(() => {
+  /* 진료시간: 요일(0=일) → [시작, 끝] 분 단위. 공휴일은 별도 목록으로 관리 */
+  const HOURS = { 1:[600,1140], 2:[600,1140], 3:[600,1140], 4:[600,1260], 5:[600,1140], 6:[540,840] };
+  const LUNCH = [780, 840]; // 평일만
+  const DAY = ['일','월','화','수','목','금','토'];
+  const fmt = m => String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
+
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+  const d = now.getDay(), mins = now.getHours()*60 + now.getMinutes();
+  const today = HOURS[d];
+
+  const nextOpen = () => {
+    for (let i = 1; i <= 7; i++) {
+      const nd = (d + i) % 7;
+      if (HOURS[nd]) return `${i === 1 ? '내일' : DAY[nd] + '요일'} ${fmt(HOURS[nd][0])}`;
+    }
+  };
+
+  const status = document.getElementById('status');
+  const text = document.getElementById('status-text');
+  let msg;
+  if (today && mins >= today[0] && mins < today[1]) {
+    const lunch = d >= 1 && d <= 5 && mins >= LUNCH[0] && mins < LUNCH[1];
+    if (lunch) msg = `<strong>점심시간</strong> <span class="status-more">${fmt(LUNCH[1])} 진료 재개</span>`;
+    else { msg = `<strong>진료 중</strong> <span class="status-more">${fmt(today[1])}까지</span>`; status.classList.add('open'); }
+  } else if (today && mins < today[0]) {
+    msg = `<strong>진료 전</strong> <span class="status-more">오늘 ${fmt(today[0])} 시작</span>`;
+  } else {
+    msg = `<strong>진료 마감</strong> <span class="status-more">${nextOpen()} 시작</span>`;
+  }
+  text.innerHTML = msg;
+  document.getElementById('fact-today').textContent =
+    today ? `${DAY[d]}요일 ${fmt(today[0])}–${fmt(today[1])}` : `오늘 휴진 · ${nextOpen()} 시작`;
+  document.querySelectorAll('#hours tr[data-days]').forEach(tr => {
+    if (tr.dataset.days.split(',').includes(String(d))) tr.classList.add('today');
+  });
+
+  /* 헤더 구분선 */
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* 드롭다운 */
+  const dropBtn = document.querySelector('.nav-drop > button');
+  const panel = document.getElementById('drop-dept');
+  const setDrop = open => { dropBtn.setAttribute('aria-expanded', open); panel.hidden = !open; };
+  dropBtn.addEventListener('click', () => setDrop(dropBtn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', e => { if (!e.target.closest('.nav-drop')) setDrop(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (dropBtn.getAttribute('aria-expanded') === 'true') { setDrop(false); dropBtn.focus(); }
+    else if (nav.classList.contains('open')) { closeMenu(); menuBtn.focus(); }
+  });
+  panel.addEventListener('click', () => { setDrop(false); closeMenu(); });
+
+  /* 모바일 메뉴 */
+  const menuBtn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('nav');
+  const closeMenu = () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', '메뉴 열기'); };
+  menuBtn.addEventListener('click', () => {
+    const open = !nav.classList.contains('open');
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    if (open) nav.querySelector('a, button').focus();
+  });
+  document.addEventListener('click', e => { if (nav.classList.contains('open') && !e.target.closest('#nav, .menu-btn')) closeMenu(); });
+  nav.querySelectorAll(':scope > a').forEach(a => a.addEventListener('click', closeMenu));
+
+  /* 링크 대상이 접힌 항목이면 펼치기 */
+  const openTarget = () => {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const d = el && (el.tagName === 'DETAILS' ? el : el.querySelector(':scope > details'));
+    if (d) d.open = true;
+  };
+  addEventListener('hashchange', openTarget); openTarget();
+
+  /* 증상 찾기 */
+  const q = document.getElementById('q');
+  const list = document.getElementById('depts');
+  const depts = [...list.querySelectorAll('.dept')];
+  const out = document.getElementById('search-result');
+  const run = () => {
+    const words = q.value.trim().split(/\s+/).filter(Boolean);
+    depts.forEach(li => li.classList.remove('match'));
+    if (!words.length) { list.classList.remove('filtering'); out.textContent = ''; return; }
+    const hits = depts.filter(li => words.some(w => li.dataset.k.split(' ').some(k => k.includes(w) || w.includes(k))));
+    hits.forEach(li => li.classList.add('match'));
+    list.classList.toggle('filtering', hits.length > 0);
+    out.textContent = hits.length
+      ? `관련 진료 분야: ${hits.map(li => li.querySelector('h3').textContent).join(', ')}`
+      : '맞는 분야를 찾지 못했습니다. 증상을 다르게 적어 보거나 문의 양식에 그대로 적어 주세요.';
+  };
+  q.addEventListener('input', run);
+  document.querySelectorAll('.tags button').forEach(b => b.addEventListener('click', () => { q.value = b.textContent; run(); }));
+
+  /* 진료 문의 양식 */
+  const form = document.getElementById('inquiry-form');
+  const done = document.getElementById('inquiry-done');
+  const formStatus = document.getElementById('form-status');
+  const submitBtn = form.querySelector('button[type=submit]');
+  const memo = document.getElementById('f-memo');
+  const memoCount = document.getElementById('f-memo-count');
+  const healthBox = document.getElementById('consent-health');
+  const healthCheck = document.getElementById('f-agree-health');
+  const deptSelect = document.getElementById('f-dept');
+
+  const rules = {
+    'f-name': el => el.value.trim() ? '' : '이름을 적어 주세요.',
+    'f-tel': el => {
+      const digits = el.value.replace(/\D/g, '');
+      if (!digits) return '연락처를 적어 주세요.';
+      return /^0\d{8,10}$/.test(digits) ? '' : '전화번호 형식을 확인해 주세요. 예: 010-1234-5678';
+    },
+    'f-agree': el => el.checked ? '' : '문의를 받으려면 개인정보 수집·이용 동의가 필요합니다.',
+    'f-agree-health': el => (!memo.value.trim() || el.checked) ? '' : '증상을 적으셨다면 건강 정보 처리에 동의해 주세요. 동의하지 않으면 증상 칸을 비워 주세요.'
+  };
+  const check = id => {
+    const el = document.getElementById(id);
+    const msg = rules[id](el);
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    document.getElementById(id + '-err').textContent = msg;
+    return !msg;
+  };
+  Object.keys(rules).forEach(id => {
+    const el = document.getElementById(id);
+    const ev = el.type === 'checkbox' ? 'change' : 'blur';
+    el.addEventListener(ev, () => check(id));
+    el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(id); });
+  });
+
+  const syncMemo = () => {
+    memoCount.textContent = memo.value.length;
+    const has = memo.value.trim().length > 0;
+    healthBox.hidden = !has;
+    healthCheck.required = has;
+    if (!has) { healthCheck.checked = false; check('f-agree-health'); }
+  };
+  memo.addEventListener('input', syncMemo);
+
+  document.querySelectorAll('a[data-dept]').forEach(a =>
+    a.addEventListener('click', () => { deptSelect.value = a.dataset.dept; }));
+
+  const showDone = draft => {
+    form.hidden = true;
+    document.getElementById('draft-note').hidden = !draft;
+    done.hidden = false;
+    done.focus();
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (submitBtn.getAttribute('aria-disabled') === 'true') return;
+    formStatus.textContent = ''; formStatus.classList.remove('is-error');
+    const ok = Object.keys(rules).map(check).every(Boolean);
+    if (!ok) {
+      form.querySelector('[aria-invalid="true"]').focus();
+      formStatus.textContent = '표시된 항목을 확인해 주세요.'; formStatus.classList.add('is-error');
+      return;
+    }
+    const data = new FormData(form);
+    if (data.get('website')) { showDone(false); return; }   // 자동 입력 스팸은 조용히 버림
+    data.delete('website');
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) { showDone(true); return; }               // 시안: 접수처 미연결
+    submitBtn.setAttribute('aria-disabled', 'true');
+    submitBtn.textContent = '보내는 중…';
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      showDone(false);
+    } catch {
+      formStatus.textContent = '문의를 보내지 못했습니다. 입력한 내용은 그대로 있으니 잠시 뒤 다시 보내 주세요. 급하시면 전화로 문의해 주세요.';
+      formStatus.classList.add('is-error');
+    } finally {
+      submitBtn.removeAttribute('aria-disabled');
+      submitBtn.textContent = '문의 보내기';
+    }
+  });
+
+  document.getElementById('inquiry-again').addEventListener('click', () => {
+    form.reset(); syncMemo();
+    form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+    form.querySelectorAll('.field-err').forEach(el => { el.textContent = ''; });
+    done.hidden = true; form.hidden = false;
+    document.getElementById('f-name').focus();
+  });
+})();
+</script>
+</body>
+</html>
